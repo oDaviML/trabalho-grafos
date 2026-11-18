@@ -1,0 +1,77 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-template}[2001/06/09 SBC Conference Template]
+
+\RequirePackage{times}
+
+\setlength{\paperwidth}{21.0cm}
+\setlength{\paperheight}{29.7cm}
+\setlength{\topmargin}{0.96cm}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\oddsidemargin}{0.46cm}
+\setlength{\evensidemargin}{0.46cm}
+\setlength{\textwidth}{15.0cm}
+\setlength{\textheight}{23.7cm}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+
+\flushbottom
+\pagestyle{empty}
+
+\def\@address{}
+\def\address#1{\gdef\@address{#1}}
+
+\def\maketitle{%
+  \par
+  \begingroup
+  \let\footnote\thanks
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \begin{center}
+    {\fontsize{16}{19}\selectfont\bfseries \@title \par}
+    \vskip 1.5em
+    {\fontsize{12}{14}\selectfont\bfseries
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par}
+    \vskip 0.8em
+    {\fontsize{12}{14}\selectfont \@address \par}
+  \end{center}
+  \par
+  \endgroup
+  \vskip 1.0em
+}
+
+\renewenvironment{abstract}{%
+  \list{}{\leftmargin=0.8cm \rightmargin=0.8cm}%
+  \item\relax
+  \noindent{\fontsize{10}{12}\selectfont\bfseries Abstract.\ }%
+  \fontsize{10}{12}\selectfont\itshape
+}{%
+  \endlist
+  \par\vskip 0.5em
+}
+
+\newenvironment{resumo}{%
+  \list{}{\leftmargin=0.8cm \rightmargin=0.8cm}%
+  \item\relax
+  \noindent{\fontsize{10}{12}\selectfont\bfseries Resumo.\ }%
+  \fontsize{10}{12}\selectfont\itshape
+}{%
+  \endlist
+  \par\vskip 0.8em
+}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-12pt \@plus -4pt \@minus -2pt}%
+  {6pt \@plus 2pt}%
+  {\fontsize{13}{15}\selectfont\bfseries}}
+
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-10pt \@plus -3pt \@minus -2pt}%
+  {4pt \@plus 2pt}%
+  {\fontsize{12}{14}\selectfont\bfseries}}
+
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-8pt \@plus -2pt \@minus -1pt}%
+  {3pt \@plus 1pt}%
+  {\fontsize{11}{13}\selectfont\bfseries}}
