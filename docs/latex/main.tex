@@ -24,7 +24,7 @@
 
 \address{
   Pontifícia Universidade Católica de Minas Gerais (PUC Minas)\\
-  Disciplina de Algoritmos em Grafos -- 02/2026 -- Belo Horizonte -- MG -- Brasil
+  Disciplina de Algoritmos em Grafos (02/2026), Belo Horizonte, MG, Brasil
 }
 
 \newcommand{\inst}[1]{\textsuperscript{#1}}
@@ -51,7 +51,43 @@ Espaço reservado para a revisão dos conceitos de grafos, caminhos mínimos e v
 
 \section{Modelagem em Grafos e Arquitetura (Etapa 1)}
 
-Espaço reservado para a definição formal do grafo $G = (V, E)$, modelagem dos vértices, arestas e restrições, diagramas UML da solução e arquitetura do monorepo.
+O problema de roteamento e carga de veículos em centros logísticos é modelado como um grafo direcionado e ponderado (dígrafo) $G = (V, A)$, representado em memória por Lista de Adjacência e acompanhado de seu grafo transposto $G^T$ para verificação de alcançabilidade de retorno. O conjunto de vértices é dado por $V = \{v_0\} \cup V_c$, em que $v_0$ representa o centro de distribuição (depósito de partida e retorno, com demanda nula) e cada cliente $v_i \in V_c$ possui coordenadas $(x_i, y_i)$, demanda $q_i$ (kg), janela de tempo $[e_i, l_i]$, tempo de serviço $s_i$ (min) e prioridade $p_i \in \{1, 2, 3\}$.
+
+Cada arco direcionado $(u, v) \in A$ armazena distância $d_{uv}$ (km), tempo de deslocamento $t_{uv}$ (min), tarifa de pedágio $\text{pedagio}_{uv}$ (R\$) e indicador de mão única. Em vez de um grafo completo euclidiano, no qual algoritmos de busca e caminhos mínimos seriam redundantes, a malha viária é construída de forma esparsa conectando cada vértice aos seus $k$ vizinhos mais próximos ($k$-NN), com vias de mão única, velocidades diferenciadas e trechos com pedágio.
+
+Para cada rota $R_k = (v_0, v_{i_1}, \dots, v_{i_m}, v_0)$ atendida por um veículo de capacidade $Q_k$ e autonomia máxima $D_k$, exigem-se simultaneamente:
+\begin{align}
+  \sum_{v \in R_k} q_v &\le Q_k, \\
+  \sum_{(u,v) \in R_k} d_{uv} &\le D_k, \\
+  \tau_v = \max(\tau_u, e_u) + s_u + t_{uv} &\le l_v, \quad \forall (u,v) \in R_k.
+\end{align}
+
+A ferramenta suporta três critérios de otimização selecionáveis sobre o mesmo conjunto de dados: \texttt{Distancia}, \texttt{Tempo} e \texttt{CustoOperacional}. No modo \texttt{CustoOperacional}, o algoritmo de Dijkstra utiliza o custo base do trecho com veículo vazio para calcular caminhos mínimos em única execução por vértice:
+\begin{equation}
+  c_{uv} = (d_{uv} \cdot \text{consumoVazio} \cdot \text{precoDiesel}) + \left(\frac{t_{uv}}{60{,}0} \cdot \text{custoHora}\right) + \text{pedagio}_{uv},
+\end{equation}
+enquanto a avaliação completa da rota contabiliza o consumo dinâmico de combustível proporcional à carga restante $W_{\text{atual}}$ (em kg) transportada a cada trecho:
+\begin{equation}
+  \text{Litros}_{uv} = d_{uv} \cdot \left(\text{consumoVazio} + \text{fatorTonKm} \cdot \frac{W_{\text{atual}}}{1000{,}0}\right).
+\end{equation}
+
+O fluxo de execução ponta a ponta inicia na interface web (React e Vite), que envia os parâmetros da frota e o critério escolhido para a Minimal API (.NET 8). No núcleo puro em C\# (\texttt{GraphCore}), o processamento ocorre em cinco etapas sequenciais:
+\begin{enumerate}
+  \item Carregamento do cenário JSON derivado do \textit{Solomon VRPTW Benchmark} e construção do dígrafo $G$ e de seu transposto $G^T$.
+  \item Execução de Busca em Largura (BFS) de ida e volta a partir de $v_0$ para filtrar clientes inviáveis ou sem retorno.
+  \item Execução de Dijkstra parametrizado com fila de prioridade para montar a matriz $N \times N$ de custos e caminhos intermediários.
+  \item Construção da solução inicial pelo Vizinho Mais Próximo adaptado com prioridade.
+  \item Refinamento intra-rota via busca local \textit{2-Opt}, respeitando a função de validação de restrições e retornando o comparativo antes e depois da otimização.
+\end{enumerate}
+
+Os contratos do núcleo \texttt{GraphCore} e os DTOs da \texttt{Api} foram definidos previamente ao desenvolvimento paralelo dos algoritmos, conforme ilustrado na Figura~\ref{fig:diagrama-classes}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figuras/diagrama-classes.png}
+  \caption{Diagrama de classes e contratos congelados do núcleo \texttt{GraphCore}.}
+  \label{fig:diagrama-classes}
+\end{figure}
 
 \section{Algoritmos Propostos e Análise de Complexidade (Etapa 2)}
 

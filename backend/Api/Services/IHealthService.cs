@@ -1,4 +1,4 @@
-using Api.Dtos;
+using Api.Dtos.Health;
 
 namespace Api.Services;
 
