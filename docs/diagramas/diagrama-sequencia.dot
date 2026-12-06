@@ -1,0 +1,23 @@
+digraph PipelineSequence {
+    graph [rankdir=LR, splines=polyline, nodesep=0.45, ranksep=0.65, fontname="Helvetica", fontsize=11, bgcolor="white"];
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#F8FAFC", color="#334155"];
+    edge [fontname="Helvetica", fontsize=9, color="#334155"];
+
+    Frontend [fillcolor="#EFF6FF", label="Frontend React\n(TanStack Router + shadcn/ui)"];
+    Api [fillcolor="#FEF9C3", label="Minimal API (.NET 8)\nPOST /api/rotas/otimizar"];
+    Loader [fillcolor="#F1F5F9", label="1. DatasetLoader + GrafoDirecionado\n(Lista de Adjacencia + Transposto)"];
+    BFS [fillcolor="#ECFDF5", label="2. IBfsConectividade\nBFS Ida e Volta -> NaoAtendidos"];
+    Dijkstra [fillcolor="#ECFDF5", label="3. IDijkstraMatriz\nMatriz NxN + Caminho Intermediario"];
+    VMP [fillcolor="#ECFDF5", label="4. IVizinhoMaisProximo\nSolucao Inicial + ValidadorRota"];
+    TwoOpt [fillcolor="#ECFDF5", label="5. IBuscaLocal2Opt\nRefinamento + CalcularCustoRota"];
+    Result [fillcolor="#FEF3C7", label="6. ResultadoOtimizacao (JSON)\nRotas, Comparativo e Stopwatch"];
+
+    Frontend -> Api [label="1. JSON Request\n(dataset, criterio, frota)"];
+    Api -> Loader [label="2. Carregar grafo"];
+    Loader -> BFS [label="3. Grafo + Transposto"];
+    BFS -> Dijkstra [label="4. ClientesValidos"];
+    Dijkstra -> VMP [label="5. MatrizCaminhos"];
+    VMP -> TwoOpt [label="6. Snapshot Antes2Opt"];
+    TwoOpt -> Result [label="7. Rotas Refinadas"];
+    Result -> Frontend [label="8. 200 OK (SVG/Canvas + Metricas)"];
+}
