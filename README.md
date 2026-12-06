@@ -61,7 +61,7 @@ trabalho-grafos/
 │   │   ├── Endpoints/
 │   │   ├── Services/
 │   │   └── Dtos/
-│   └── data/               # Reservado para datasets de entrada em JSON
+│   └── data/               # Datasets JSON gerados a partir do Solomon VRPTW (C101, R101, RC101)
 ├── frontend/               # Interface Web em React + Vite + TypeScript + TanStack Router + shadcn/ui
 │   └── src/
 │       ├── routes/

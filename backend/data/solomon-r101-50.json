@@ -1,0 +1,3277 @@
+{
+  "id": "solomon-r101-50",
+  "name": "Solomon R101 (50 clientes dispersos)",
+  "source": "Solomon VRPTW Benchmark (R101.csv)",
+  "vehicleCapacityKg": 2000,
+  "depot": {
+    "id": 0,
+    "x": 35,
+    "y": 35,
+    "readyTime": 0,
+    "dueDate": 230
+  },
+  "customers": [
+    {
+      "id": 1,
+      "x": 41,
+      "y": 49,
+      "demandKg": 100,
+      "readyTime": 161,
+      "dueDate": 171,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 2,
+      "x": 35,
+      "y": 17,
+      "demandKg": 70,
+      "readyTime": 50,
+      "dueDate": 60,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 3,
+      "x": 55,
+      "y": 45,
+      "demandKg": 130,
+      "readyTime": 116,
+      "dueDate": 126,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 4,
+      "x": 55,
+      "y": 20,
+      "demandKg": 190,
+      "readyTime": 149,
+      "dueDate": 159,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 5,
+      "x": 15,
+      "y": 30,
+      "demandKg": 260,
+      "readyTime": 34,
+      "dueDate": 44,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 6,
+      "x": 25,
+      "y": 30,
+      "demandKg": 30,
+      "readyTime": 99,
+      "dueDate": 109,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 7,
+      "x": 20,
+      "y": 50,
+      "demandKg": 50,
+      "readyTime": 81,
+      "dueDate": 91,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 8,
+      "x": 10,
+      "y": 43,
+      "demandKg": 90,
+      "readyTime": 95,
+      "dueDate": 105,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 9,
+      "x": 55,
+      "y": 60,
+      "demandKg": 160,
+      "readyTime": 97,
+      "dueDate": 107,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 10,
+      "x": 30,
+      "y": 60,
+      "demandKg": 160,
+      "readyTime": 124,
+      "dueDate": 134,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 11,
+      "x": 20,
+      "y": 65,
+      "demandKg": 120,
+      "readyTime": 67,
+      "dueDate": 77,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 12,
+      "x": 50,
+      "y": 35,
+      "demandKg": 190,
+      "readyTime": 63,
+      "dueDate": 73,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 13,
+      "x": 30,
+      "y": 25,
+      "demandKg": 230,
+      "readyTime": 159,
+      "dueDate": 169,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 14,
+      "x": 15,
+      "y": 10,
+      "demandKg": 200,
+      "readyTime": 32,
+      "dueDate": 42,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 15,
+      "x": 30,
+      "y": 5,
+      "demandKg": 80,
+      "readyTime": 61,
+      "dueDate": 71,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 16,
+      "x": 10,
+      "y": 20,
+      "demandKg": 190,
+      "readyTime": 75,
+      "dueDate": 85,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 17,
+      "x": 5,
+      "y": 30,
+      "demandKg": 20,
+      "readyTime": 157,
+      "dueDate": 167,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 18,
+      "x": 20,
+      "y": 40,
+      "demandKg": 120,
+      "readyTime": 87,
+      "dueDate": 97,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 19,
+      "x": 15,
+      "y": 60,
+      "demandKg": 170,
+      "readyTime": 76,
+      "dueDate": 86,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 20,
+      "x": 45,
+      "y": 65,
+      "demandKg": 90,
+      "readyTime": 126,
+      "dueDate": 136,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 21,
+      "x": 45,
+      "y": 20,
+      "demandKg": 110,
+      "readyTime": 62,
+      "dueDate": 72,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 22,
+      "x": 45,
+      "y": 10,
+      "demandKg": 180,
+      "readyTime": 97,
+      "dueDate": 107,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 23,
+      "x": 55,
+      "y": 5,
+      "demandKg": 290,
+      "readyTime": 68,
+      "dueDate": 78,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 24,
+      "x": 65,
+      "y": 35,
+      "demandKg": 30,
+      "readyTime": 153,
+      "dueDate": 163,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 25,
+      "x": 65,
+      "y": 20,
+      "demandKg": 60,
+      "readyTime": 172,
+      "dueDate": 182,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 26,
+      "x": 45,
+      "y": 30,
+      "demandKg": 170,
+      "readyTime": 132,
+      "dueDate": 142,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 27,
+      "x": 35,
+      "y": 40,
+      "demandKg": 160,
+      "readyTime": 37,
+      "dueDate": 47,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 28,
+      "x": 41,
+      "y": 37,
+      "demandKg": 160,
+      "readyTime": 39,
+      "dueDate": 49,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 29,
+      "x": 64,
+      "y": 42,
+      "demandKg": 90,
+      "readyTime": 63,
+      "dueDate": 73,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 30,
+      "x": 40,
+      "y": 60,
+      "demandKg": 210,
+      "readyTime": 71,
+      "dueDate": 81,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 31,
+      "x": 31,
+      "y": 52,
+      "demandKg": 270,
+      "readyTime": 50,
+      "dueDate": 60,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 32,
+      "x": 35,
+      "y": 69,
+      "demandKg": 230,
+      "readyTime": 141,
+      "dueDate": 151,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 33,
+      "x": 53,
+      "y": 52,
+      "demandKg": 110,
+      "readyTime": 37,
+      "dueDate": 47,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 34,
+      "x": 65,
+      "y": 55,
+      "demandKg": 140,
+      "readyTime": 117,
+      "dueDate": 127,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 35,
+      "x": 63,
+      "y": 65,
+      "demandKg": 80,
+      "readyTime": 143,
+      "dueDate": 153,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 36,
+      "x": 2,
+      "y": 60,
+      "demandKg": 50,
+      "readyTime": 41,
+      "dueDate": 51,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 37,
+      "x": 20,
+      "y": 20,
+      "demandKg": 80,
+      "readyTime": 134,
+      "dueDate": 144,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 38,
+      "x": 5,
+      "y": 5,
+      "demandKg": 160,
+      "readyTime": 83,
+      "dueDate": 93,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 39,
+      "x": 60,
+      "y": 12,
+      "demandKg": 310,
+      "readyTime": 44,
+      "dueDate": 54,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 40,
+      "x": 40,
+      "y": 25,
+      "demandKg": 90,
+      "readyTime": 85,
+      "dueDate": 95,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 41,
+      "x": 42,
+      "y": 7,
+      "demandKg": 50,
+      "readyTime": 97,
+      "dueDate": 107,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 42,
+      "x": 24,
+      "y": 12,
+      "demandKg": 50,
+      "readyTime": 31,
+      "dueDate": 41,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 43,
+      "x": 23,
+      "y": 3,
+      "demandKg": 70,
+      "readyTime": 132,
+      "dueDate": 142,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 44,
+      "x": 11,
+      "y": 14,
+      "demandKg": 180,
+      "readyTime": 69,
+      "dueDate": 79,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 45,
+      "x": 6,
+      "y": 38,
+      "demandKg": 160,
+      "readyTime": 32,
+      "dueDate": 42,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 46,
+      "x": 2,
+      "y": 48,
+      "demandKg": 10,
+      "readyTime": 117,
+      "dueDate": 127,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 47,
+      "x": 8,
+      "y": 56,
+      "demandKg": 270,
+      "readyTime": 51,
+      "dueDate": 61,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 48,
+      "x": 13,
+      "y": 52,
+      "demandKg": 360,
+      "readyTime": 165,
+      "dueDate": 175,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 49,
+      "x": 6,
+      "y": 68,
+      "demandKg": 300,
+      "readyTime": 108,
+      "dueDate": 118,
+      "serviceTime": 10,
+      "priority": 1
+    },
+    {
+      "id": 50,
+      "x": 47,
+      "y": 47,
+      "demandKg": 130,
+      "readyTime": 124,
+      "dueDate": 134,
+      "serviceTime": 10,
+      "priority": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 6,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 0,
+      "to": 13,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 0,
+      "to": 26,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 0,
+      "to": 27,
+      "distanceKm": 5,
+      "travelTimeMinutes": 6.75,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 0,
+      "to": 28,
+      "distanceKm": 6.32,
+      "travelTimeMinutes": 6.32,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 0,
+      "to": 40,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 20,
+      "distanceKm": 16.49,
+      "travelTimeMinutes": 22.26,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 27,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 9.2,
+      "tollCostReais": 10.87,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 28,
+      "distanceKm": 12,
+      "travelTimeMinutes": 12,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 30,
+      "distanceKm": 11.05,
+      "travelTimeMinutes": 11.05,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 31,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 8.87,
+      "tollCostReais": 10.7,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 32,
+      "distanceKm": 20.88,
+      "travelTimeMinutes": 28.19,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 33,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 1,
+      "to": 50,
+      "distanceKm": 6.32,
+      "travelTimeMinutes": 8.53,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 13,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 15,
+      "distanceKm": 13,
+      "travelTimeMinutes": 13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 21,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 10.44,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 22,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 10.38,
+      "tollCostReais": 11.49,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 40,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 41,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 12.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 2,
+      "to": 42,
+      "distanceKm": 12.08,
+      "travelTimeMinutes": 10.27,
+      "tollCostReais": 11.44,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 9,
+      "distanceKm": 15,
+      "travelTimeMinutes": 12.75,
+      "tollCostReais": 12.75,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 12,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 24,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 29,
+      "distanceKm": 9.49,
+      "travelTimeMinutes": 8.07,
+      "tollCostReais": 10.27,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 33,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 9.83,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 34,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 3,
+      "to": 50,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 8.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 21,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 22,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 23,
+      "distanceKm": 15,
+      "travelTimeMinutes": 20.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 25,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 26,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 4,
+      "to": 39,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 9.43,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 16,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 17,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 18,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 37,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 5,
+      "to": 45,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 12.04,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 0,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 5,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 13,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 18,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 27,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 6,
+      "to": 37,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 16.48,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 10,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 18,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 19,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 31,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 7,
+      "to": 47,
+      "distanceKm": 13.42,
+      "travelTimeMinutes": 18.12,
+      "tollCostReais": 0,
+      "isOneWay": true
+    },
+    {
+      "from": 7,
+      "to": 48,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 7.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 7,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 16.48,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 17,
+      "distanceKm": 13.93,
+      "travelTimeMinutes": 13.93,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 18,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 10.44,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 45,
+      "distanceKm": 6.4,
+      "travelTimeMinutes": 6.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 46,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 47,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 13.15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 8,
+      "to": 48,
+      "distanceKm": 9.49,
+      "travelTimeMinutes": 8.07,
+      "tollCostReais": 10.27,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 3,
+      "distanceKm": 15,
+      "travelTimeMinutes": 12.75,
+      "tollCostReais": 12.75,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 20,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 30,
+      "distanceKm": 15,
+      "travelTimeMinutes": 20.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 33,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 11.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 34,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 9,
+      "to": 35,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 8.02,
+      "tollCostReais": 10.24,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 7,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 19,
+      "distanceKm": 15,
+      "travelTimeMinutes": 15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 20,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 21.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 30,
+      "distanceKm": 10,
+      "travelTimeMinutes": 8.5,
+      "tollCostReais": 10.5,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 31,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 8.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 10,
+      "to": 32,
+      "distanceKm": 10.3,
+      "travelTimeMinutes": 13.91,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 7,
+      "distanceKm": 15,
+      "travelTimeMinutes": 20.25,
+      "tollCostReais": 0,
+      "isOneWay": true
+    },
+    {
+      "from": 11,
+      "to": 10,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 19,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 9.54,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 32,
+      "distanceKm": 15.52,
+      "travelTimeMinutes": 15.52,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 36,
+      "distanceKm": 18.68,
+      "travelTimeMinutes": 18.68,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 47,
+      "distanceKm": 15,
+      "travelTimeMinutes": 15,
+      "tollCostReais": 0,
+      "isOneWay": true
+    },
+    {
+      "from": 11,
+      "to": 48,
+      "distanceKm": 14.76,
+      "travelTimeMinutes": 14.76,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 11,
+      "to": 49,
+      "distanceKm": 14.32,
+      "travelTimeMinutes": 12.17,
+      "tollCostReais": 12.44,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 0,
+      "distanceKm": 15,
+      "travelTimeMinutes": 12.75,
+      "tollCostReais": 12.75,
+      "isOneWay": true
+    },
+    {
+      "from": 12,
+      "to": 3,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 25,
+      "distanceKm": 21.21,
+      "travelTimeMinutes": 21.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 26,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 28,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 7.84,
+      "tollCostReais": 10.15,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 29,
+      "distanceKm": 15.65,
+      "travelTimeMinutes": 15.65,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 12,
+      "to": 40,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 12.02,
+      "tollCostReais": 12.36,
+      "isOneWay": true
+    },
+    {
+      "from": 12,
+      "to": 50,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 0,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 2,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 6,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 37,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 40,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 13,
+      "to": 42,
+      "distanceKm": 14.32,
+      "travelTimeMinutes": 14.32,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 15.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 37,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 38,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 42,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 7.84,
+      "tollCostReais": 10.15,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 43,
+      "distanceKm": 10.63,
+      "travelTimeMinutes": 14.35,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 14,
+      "to": 44,
+      "distanceKm": 5.66,
+      "travelTimeMinutes": 5.66,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 2,
+      "distanceKm": 13,
+      "travelTimeMinutes": 13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 14,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 15.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 22,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 15.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 41,
+      "distanceKm": 12.17,
+      "travelTimeMinutes": 10.34,
+      "tollCostReais": 11.48,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 42,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 12.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 15,
+      "to": 43,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 7.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 5,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 14,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 37,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 38,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 21.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 16,
+      "to": 44,
+      "distanceKm": 6.08,
+      "travelTimeMinutes": 8.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 5,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 8,
+      "distanceKm": 13.93,
+      "travelTimeMinutes": 13.93,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 16,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 18,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 18.03,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 44,
+      "distanceKm": 17.09,
+      "travelTimeMinutes": 17.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 17,
+      "to": 45,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 8.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 5,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 6,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 7,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 8,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 10.44,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 17,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 18.03,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 31,
+      "distanceKm": 16.28,
+      "travelTimeMinutes": 16.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 45,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 18,
+      "to": 48,
+      "distanceKm": 13.89,
+      "travelTimeMinutes": 18.75,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 7,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 10,
+      "distanceKm": 15,
+      "travelTimeMinutes": 15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 11,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 9.54,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 36,
+      "distanceKm": 13,
+      "travelTimeMinutes": 13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 46,
+      "distanceKm": 17.69,
+      "travelTimeMinutes": 17.69,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 47,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 10.88,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 48,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 8.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 19,
+      "to": 49,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 10.23,
+      "tollCostReais": 11.42,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 1,
+      "distanceKm": 16.49,
+      "travelTimeMinutes": 22.26,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 9,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 10,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 21.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 30,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 32,
+      "distanceKm": 10.77,
+      "travelTimeMinutes": 9.15,
+      "tollCostReais": 10.85,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 33,
+      "distanceKm": 15.26,
+      "travelTimeMinutes": 15.26,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 20,
+      "to": 35,
+      "distanceKm": 18,
+      "travelTimeMinutes": 18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 2,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 10.44,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 4,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 22,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 23,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 15.33,
+      "tollCostReais": 14.11,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 26,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 39,
+      "distanceKm": 17,
+      "travelTimeMinutes": 14.45,
+      "tollCostReais": 13.65,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 40,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 21,
+      "to": 41,
+      "distanceKm": 13.34,
+      "travelTimeMinutes": 13.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 2,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 10.38,
+      "tollCostReais": 11.49,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 4,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 15,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 15.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 21,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 39,
+      "distanceKm": 15.13,
+      "travelTimeMinutes": 15.13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 22,
+      "to": 41,
+      "distanceKm": 4.24,
+      "travelTimeMinutes": 5.72,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 4,
+      "distanceKm": 15,
+      "travelTimeMinutes": 20.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 21,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 15.33,
+      "tollCostReais": 14.11,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 22,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 15.33,
+      "tollCostReais": 14.11,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 39,
+      "distanceKm": 8.6,
+      "travelTimeMinutes": 8.6,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 23,
+      "to": 41,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 11.92,
+      "isOneWay": false
+    },
+    {
+      "from": 24,
+      "to": 3,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 24,
+      "to": 4,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 15.33,
+      "tollCostReais": 14.11,
+      "isOneWay": true
+    },
+    {
+      "from": 24,
+      "to": 12,
+      "distanceKm": 15,
+      "travelTimeMinutes": 12.75,
+      "tollCostReais": 12.75,
+      "isOneWay": true
+    },
+    {
+      "from": 24,
+      "to": 25,
+      "distanceKm": 15,
+      "travelTimeMinutes": 15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 24,
+      "to": 29,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 24,
+      "to": 34,
+      "distanceKm": 20,
+      "travelTimeMinutes": 20,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 25,
+      "to": 4,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 25,
+      "to": 12,
+      "distanceKm": 21.21,
+      "travelTimeMinutes": 21.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 25,
+      "to": 21,
+      "distanceKm": 20,
+      "travelTimeMinutes": 20,
+      "tollCostReais": 0,
+      "isOneWay": true
+    },
+    {
+      "from": 25,
+      "to": 23,
+      "distanceKm": 18.03,
+      "travelTimeMinutes": 15.33,
+      "tollCostReais": 14.11,
+      "isOneWay": false
+    },
+    {
+      "from": 25,
+      "to": 24,
+      "distanceKm": 15,
+      "travelTimeMinutes": 15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 25,
+      "to": 39,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 8.02,
+      "tollCostReais": 10.24,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 0,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 4,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 12,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 21,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 28,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 10.88,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 26,
+      "to": 40,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 9.54,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 0,
+      "distanceKm": 5,
+      "travelTimeMinutes": 6.75,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 1,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 9.2,
+      "tollCostReais": 10.87,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 6,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 28,
+      "distanceKm": 6.71,
+      "travelTimeMinutes": 6.71,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 31,
+      "distanceKm": 12.65,
+      "travelTimeMinutes": 12.65,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 27,
+      "to": 50,
+      "distanceKm": 13.89,
+      "travelTimeMinutes": 13.89,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 0,
+      "distanceKm": 6.32,
+      "travelTimeMinutes": 6.32,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 1,
+      "distanceKm": 12,
+      "travelTimeMinutes": 12,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 12,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 7.84,
+      "tollCostReais": 10.15,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 26,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 10.88,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 27,
+      "distanceKm": 6.71,
+      "travelTimeMinutes": 6.71,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 28,
+      "to": 50,
+      "distanceKm": 11.66,
+      "travelTimeMinutes": 15.74,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 3,
+      "distanceKm": 9.49,
+      "travelTimeMinutes": 8.07,
+      "tollCostReais": 10.27,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 12,
+      "distanceKm": 15.65,
+      "travelTimeMinutes": 15.65,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 24,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 33,
+      "distanceKm": 14.87,
+      "travelTimeMinutes": 14.87,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 34,
+      "distanceKm": 13.04,
+      "travelTimeMinutes": 17.6,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 35,
+      "distanceKm": 23.02,
+      "travelTimeMinutes": 19.57,
+      "tollCostReais": 16.36,
+      "isOneWay": false
+    },
+    {
+      "from": 29,
+      "to": 50,
+      "distanceKm": 17.72,
+      "travelTimeMinutes": 17.72,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 1,
+      "distanceKm": 11.05,
+      "travelTimeMinutes": 11.05,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 9,
+      "distanceKm": 15,
+      "travelTimeMinutes": 20.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 10,
+      "distanceKm": 10,
+      "travelTimeMinutes": 8.5,
+      "tollCostReais": 10.5,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 20,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 31,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 12.04,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 32,
+      "distanceKm": 10.3,
+      "travelTimeMinutes": 10.3,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 30,
+      "to": 50,
+      "distanceKm": 14.76,
+      "travelTimeMinutes": 12.55,
+      "tollCostReais": 12.64,
+      "isOneWay": true
+    },
+    {
+      "from": 31,
+      "to": 1,
+      "distanceKm": 10.44,
+      "travelTimeMinutes": 8.87,
+      "tollCostReais": 10.7,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 7,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 10,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 8.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 18,
+      "distanceKm": 16.28,
+      "travelTimeMinutes": 16.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 27,
+      "distanceKm": 12.65,
+      "travelTimeMinutes": 12.65,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 30,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 12.04,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "distanceKm": 17.46,
+      "travelTimeMinutes": 23.57,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 1,
+      "distanceKm": 20.88,
+      "travelTimeMinutes": 28.19,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 10,
+      "distanceKm": 10.3,
+      "travelTimeMinutes": 13.91,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 11,
+      "distanceKm": 15.52,
+      "travelTimeMinutes": 15.52,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 20,
+      "distanceKm": 10.77,
+      "travelTimeMinutes": 9.15,
+      "tollCostReais": 10.85,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 30,
+      "distanceKm": 10.3,
+      "travelTimeMinutes": 10.3,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 32,
+      "to": 31,
+      "distanceKm": 17.46,
+      "travelTimeMinutes": 23.57,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 1,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 3,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 9.83,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 9,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 11.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 20,
+      "distanceKm": 15.26,
+      "travelTimeMinutes": 15.26,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 29,
+      "distanceKm": 14.87,
+      "travelTimeMinutes": 14.87,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 34,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 35,
+      "distanceKm": 16.4,
+      "travelTimeMinutes": 13.94,
+      "tollCostReais": 13.38,
+      "isOneWay": false
+    },
+    {
+      "from": 33,
+      "to": 50,
+      "distanceKm": 7.81,
+      "travelTimeMinutes": 7.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 3,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 14.14,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 9,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 24,
+      "distanceKm": 20,
+      "travelTimeMinutes": 20,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 29,
+      "distanceKm": 13.04,
+      "travelTimeMinutes": 17.6,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 33,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 35,
+      "distanceKm": 10.2,
+      "travelTimeMinutes": 13.77,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 34,
+      "to": 50,
+      "distanceKm": 19.7,
+      "travelTimeMinutes": 16.74,
+      "tollCostReais": 14.87,
+      "isOneWay": true
+    },
+    {
+      "from": 35,
+      "to": 3,
+      "distanceKm": 21.54,
+      "travelTimeMinutes": 21.54,
+      "tollCostReais": 0,
+      "isOneWay": true
+    },
+    {
+      "from": 35,
+      "to": 9,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 8.02,
+      "tollCostReais": 10.24,
+      "isOneWay": false
+    },
+    {
+      "from": 35,
+      "to": 20,
+      "distanceKm": 18,
+      "travelTimeMinutes": 18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 35,
+      "to": 29,
+      "distanceKm": 23.02,
+      "travelTimeMinutes": 19.57,
+      "tollCostReais": 16.36,
+      "isOneWay": false
+    },
+    {
+      "from": 35,
+      "to": 33,
+      "distanceKm": 16.4,
+      "travelTimeMinutes": 13.94,
+      "tollCostReais": 13.38,
+      "isOneWay": false
+    },
+    {
+      "from": 35,
+      "to": 34,
+      "distanceKm": 10.2,
+      "travelTimeMinutes": 13.77,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 11,
+      "distanceKm": 18.68,
+      "travelTimeMinutes": 18.68,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 19,
+      "distanceKm": 13,
+      "travelTimeMinutes": 13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 46,
+      "distanceKm": 12,
+      "travelTimeMinutes": 12,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 47,
+      "distanceKm": 7.21,
+      "travelTimeMinutes": 7.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 48,
+      "distanceKm": 13.6,
+      "travelTimeMinutes": 11.56,
+      "tollCostReais": 12.12,
+      "isOneWay": false
+    },
+    {
+      "from": 36,
+      "to": 49,
+      "distanceKm": 8.94,
+      "travelTimeMinutes": 8.94,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 5,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 6,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 13,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 14,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 15.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 16,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 38,
+      "distanceKm": 21.21,
+      "travelTimeMinutes": 28.63,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 42,
+      "distanceKm": 8.94,
+      "travelTimeMinutes": 8.94,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 43,
+      "distanceKm": 17.26,
+      "travelTimeMinutes": 14.67,
+      "tollCostReais": 13.77,
+      "isOneWay": false
+    },
+    {
+      "from": 37,
+      "to": 44,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 14.61,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 38,
+      "to": 14,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 38,
+      "to": 16,
+      "distanceKm": 15.81,
+      "travelTimeMinutes": 21.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 38,
+      "to": 37,
+      "distanceKm": 21.21,
+      "travelTimeMinutes": 28.63,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 38,
+      "to": 42,
+      "distanceKm": 20.25,
+      "travelTimeMinutes": 17.21,
+      "tollCostReais": 15.11,
+      "isOneWay": true
+    },
+    {
+      "from": 38,
+      "to": 43,
+      "distanceKm": 18.11,
+      "travelTimeMinutes": 24.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 38,
+      "to": 44,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 10.82,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 4,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 9.43,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 21,
+      "distanceKm": 17,
+      "travelTimeMinutes": 14.45,
+      "tollCostReais": 13.65,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 22,
+      "distanceKm": 15.13,
+      "travelTimeMinutes": 15.13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 23,
+      "distanceKm": 8.6,
+      "travelTimeMinutes": 8.6,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 25,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 8.02,
+      "tollCostReais": 10.24,
+      "isOneWay": false
+    },
+    {
+      "from": 39,
+      "to": 41,
+      "distanceKm": 18.68,
+      "travelTimeMinutes": 15.88,
+      "tollCostReais": 14.41,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 0,
+      "distanceKm": 11.18,
+      "travelTimeMinutes": 9.5,
+      "tollCostReais": 11.03,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 2,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 13,
+      "distanceKm": 10,
+      "travelTimeMinutes": 10,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 21,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 7.07,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 26,
+      "distanceKm": 7.07,
+      "travelTimeMinutes": 9.54,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 40,
+      "to": 28,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 10.23,
+      "tollCostReais": 11.42,
+      "isOneWay": true
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "distanceKm": 18.11,
+      "travelTimeMinutes": 24.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 2,
+      "distanceKm": 12.21,
+      "travelTimeMinutes": 12.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 15,
+      "distanceKm": 12.17,
+      "travelTimeMinutes": 10.34,
+      "tollCostReais": 11.48,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 21,
+      "distanceKm": 13.34,
+      "travelTimeMinutes": 13.34,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 22,
+      "distanceKm": 4.24,
+      "travelTimeMinutes": 5.72,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 23,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 11.18,
+      "tollCostReais": 11.92,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 39,
+      "distanceKm": 18.68,
+      "travelTimeMinutes": 15.88,
+      "tollCostReais": 14.41,
+      "isOneWay": false
+    },
+    {
+      "from": 41,
+      "to": 40,
+      "distanceKm": 18.11,
+      "travelTimeMinutes": 24.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 2,
+      "distanceKm": 12.08,
+      "travelTimeMinutes": 10.27,
+      "tollCostReais": 11.44,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 13,
+      "distanceKm": 14.32,
+      "travelTimeMinutes": 14.32,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 14,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 7.84,
+      "tollCostReais": 10.15,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 15,
+      "distanceKm": 9.22,
+      "travelTimeMinutes": 12.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 37,
+      "distanceKm": 8.94,
+      "travelTimeMinutes": 8.94,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 43,
+      "distanceKm": 9.06,
+      "travelTimeMinutes": 9.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 42,
+      "to": 44,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 13.15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 14,
+      "distanceKm": 10.63,
+      "travelTimeMinutes": 14.35,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 15,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 7.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 37,
+      "distanceKm": 17.26,
+      "travelTimeMinutes": 14.67,
+      "tollCostReais": 13.77,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 38,
+      "distanceKm": 18.11,
+      "travelTimeMinutes": 24.45,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 42,
+      "distanceKm": 9.06,
+      "travelTimeMinutes": 9.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 43,
+      "to": 44,
+      "distanceKm": 16.28,
+      "travelTimeMinutes": 21.98,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 14,
+      "distanceKm": 5.66,
+      "travelTimeMinutes": 5.66,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 16,
+      "distanceKm": 6.08,
+      "travelTimeMinutes": 8.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 17,
+      "distanceKm": 17.09,
+      "travelTimeMinutes": 17.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 37,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 14.61,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 38,
+      "distanceKm": 10.82,
+      "travelTimeMinutes": 10.82,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 42,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 13.15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 44,
+      "to": 43,
+      "distanceKm": 16.28,
+      "travelTimeMinutes": 21.98,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 5,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 12.04,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 8,
+      "distanceKm": 6.4,
+      "travelTimeMinutes": 6.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 17,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 8.06,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 18,
+      "distanceKm": 14.14,
+      "travelTimeMinutes": 19.09,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "distanceKm": 10.77,
+      "travelTimeMinutes": 10.77,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 45,
+      "to": 48,
+      "distanceKm": 15.65,
+      "travelTimeMinutes": 21.13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 8,
+      "distanceKm": 9.43,
+      "travelTimeMinutes": 12.73,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 19,
+      "distanceKm": 17.69,
+      "travelTimeMinutes": 17.69,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 36,
+      "distanceKm": 12,
+      "travelTimeMinutes": 12,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 45,
+      "distanceKm": 10.77,
+      "travelTimeMinutes": 10.77,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 47,
+      "distanceKm": 10,
+      "travelTimeMinutes": 13.5,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 48,
+      "distanceKm": 11.7,
+      "travelTimeMinutes": 11.7,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 46,
+      "to": 49,
+      "distanceKm": 20.4,
+      "travelTimeMinutes": 20.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 8,
+      "distanceKm": 13.15,
+      "travelTimeMinutes": 13.15,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 19,
+      "distanceKm": 8.06,
+      "travelTimeMinutes": 10.88,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 36,
+      "distanceKm": 7.21,
+      "travelTimeMinutes": 7.21,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 46,
+      "distanceKm": 10,
+      "travelTimeMinutes": 13.5,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 48,
+      "distanceKm": 6.4,
+      "travelTimeMinutes": 6.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 47,
+      "to": 49,
+      "distanceKm": 12.17,
+      "travelTimeMinutes": 10.34,
+      "tollCostReais": 11.48,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 7,
+      "distanceKm": 7.28,
+      "travelTimeMinutes": 7.28,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 8,
+      "distanceKm": 9.49,
+      "travelTimeMinutes": 8.07,
+      "tollCostReais": 10.27,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 11,
+      "distanceKm": 14.76,
+      "travelTimeMinutes": 14.76,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 18,
+      "distanceKm": 13.89,
+      "travelTimeMinutes": 18.75,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 19,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 8.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 36,
+      "distanceKm": 13.6,
+      "travelTimeMinutes": 11.56,
+      "tollCostReais": 12.12,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 45,
+      "distanceKm": 15.65,
+      "travelTimeMinutes": 21.13,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 46,
+      "distanceKm": 11.7,
+      "travelTimeMinutes": 11.7,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 47,
+      "distanceKm": 6.4,
+      "travelTimeMinutes": 6.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 48,
+      "to": 49,
+      "distanceKm": 17.46,
+      "travelTimeMinutes": 17.46,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 11,
+      "distanceKm": 14.32,
+      "travelTimeMinutes": 12.17,
+      "tollCostReais": 12.44,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 19,
+      "distanceKm": 12.04,
+      "travelTimeMinutes": 10.23,
+      "tollCostReais": 11.42,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 36,
+      "distanceKm": 8.94,
+      "travelTimeMinutes": 8.94,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 46,
+      "distanceKm": 20.4,
+      "travelTimeMinutes": 20.4,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 47,
+      "distanceKm": 12.17,
+      "travelTimeMinutes": 10.34,
+      "tollCostReais": 11.48,
+      "isOneWay": false
+    },
+    {
+      "from": 49,
+      "to": 48,
+      "distanceKm": 17.46,
+      "travelTimeMinutes": 17.46,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 1,
+      "distanceKm": 6.32,
+      "travelTimeMinutes": 8.53,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 3,
+      "distanceKm": 8.25,
+      "travelTimeMinutes": 8.25,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 12,
+      "distanceKm": 12.37,
+      "travelTimeMinutes": 12.37,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 27,
+      "distanceKm": 13.89,
+      "travelTimeMinutes": 13.89,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 28,
+      "distanceKm": 11.66,
+      "travelTimeMinutes": 15.74,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 29,
+      "distanceKm": 17.72,
+      "travelTimeMinutes": 17.72,
+      "tollCostReais": 0,
+      "isOneWay": false
+    },
+    {
+      "from": 50,
+      "to": 33,
+      "distanceKm": 7.81,
+      "travelTimeMinutes": 7.81,
+      "tollCostReais": 0,
+      "isOneWay": false
+    }
+  ]
+}
