@@ -14,11 +14,15 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<IHealthService, HealthService>();
+builder.Services.AddScoped<IDatasetService, DatasetService>();
+builder.Services.AddScoped<IRotasService, RotasService>();
 
 var app = builder.Build();
 
 app.UseCors("FrontendPolicy");
 
 app.MapHealthEndpoints();
+app.MapDatasetEndpoints();
+app.MapRotasEndpoints();
 
 app.Run();
