@@ -4,8 +4,17 @@ using GraphCore.Structures;
 
 namespace GraphCore.Algorithms;
 
+/// <summary>
+/// Executa buscas em largura (BFS) para verificar alcançabilidade de ida e volta na malha viária.
+/// </summary>
 public sealed class BfsConectividade
 {
+    /// <summary>
+    /// Retorna o conjunto de vértices alcançáveis a partir de <paramref name="origemId"/> em complexidade O(V + E).
+    /// </summary>
+    /// <param name="grafo">Grafo direcionado a ser percorrido.</param>
+    /// <param name="origemId">Identificador do vértice inicial da busca.</param>
+    /// <returns>Conjunto com os IDs dos vértices alcançáveis.</returns>
     public HashSet<int> CalcularAlcancaveis(IGrafoDirecionado grafo, int origemId)
     {
         ArgumentNullException.ThrowIfNull(grafo);
@@ -31,6 +40,14 @@ public sealed class BfsConectividade
         return visitados;
     }
 
+    /// <summary>
+    /// Filtra os clientes alcançáveis na ida e na volta (via grafo transposto) cuja demanda cabe no veículo.
+    /// </summary>
+    /// <param name="grafo">Grafo direcionado original da malha viária.</param>
+    /// <param name="transposto">Grafo transposto com as arestas invertidas para checar retorno ao depósito.</param>
+    /// <param name="depositoId">Identificador do vértice de depósito.</param>
+    /// <param name="capacidadeMaxKg">Capacidade máxima de carga da frota em quilogramas.</param>
+    /// <returns>Lista de clientes válidos e relação de clientes não atendidos com o respectivo motivo.</returns>
     public ResultadoConectividade FiltrarClientesViaveis(
         IGrafoDirecionado grafo,
         IGrafoDirecionado transposto,

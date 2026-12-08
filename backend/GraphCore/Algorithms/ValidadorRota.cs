@@ -4,8 +4,19 @@ using GraphCore.Structures;
 
 namespace GraphCore.Algorithms;
 
+/// <summary>
+/// Valida restrições de capacidade, autonomia, conectividade e janelas de tempo de uma rota em complexidade O(k).
+/// </summary>
 public sealed class ValidadorRota
 {
+    /// <summary>
+    /// Verifica a viabilidade operacional de uma sequência de paradas iniciada e encerrada no depósito.
+    /// </summary>
+    /// <param name="sequenciaNos">Sequência ordenada de IDs de vértices, começando e terminando no depósito.</param>
+    /// <param name="grafo">Grafo direcionado contendo depósito e clientes.</param>
+    /// <param name="matriz">Matriz de caminhos mínimos com distâncias e tempos entre pares de vértices.</param>
+    /// <param name="frota">Parâmetros de capacidade e autonomia da frota.</param>
+    /// <returns>Resultado indicando se a rota é válida, eventual motivo de inviabilidade e horários/pesos calculados por parada.</returns>
     public ResultadoValidacaoRota Validar(
         IReadOnlyList<int> sequenciaNos,
         IGrafoDirecionado grafo,
