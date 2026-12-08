@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import {
-  AlertCircle,
-  Database,
-  Loader2,
-  RefreshCw,
-  Sparkles,
-} from 'lucide-react'
+import { AlertCircle, Database, RefreshCw } from 'lucide-react'
 import { ConfiguracaoFrotaForm } from '@/components/roteamento/ConfiguracaoFrotaForm'
 import { GrafoMapaCanvas } from '@/components/roteamento/GrafoMapaCanvas'
 import { MetricasComparativoPanel } from '@/components/roteamento/MetricasComparativoPanel'
+import {
+  RoteamentoCarregandoCard,
+  RoteamentoPromptCard,
+  RoteamentoVazioCard,
+} from '@/components/roteamento/RoteamentoPromptCard'
 import { TabelaRotasParadas } from '@/components/roteamento/TabelaRotasParadas'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { fetchDatasetById, fetchDatasets, otimizarRotas } from '@/lib/api'
 import {
   DEFAULT_FROTA_CONFIG,
@@ -96,7 +94,10 @@ function RoteamentoPage() {
   }, [])
 
   useEffect(() => {
-    if (initialDatasetParam && datasets.some((d) => d.id === initialDatasetParam)) {
+    if (
+      initialDatasetParam &&
+      datasets.some((d) => d.id === initialDatasetParam)
+    ) {
       setSelectedDatasetId(initialDatasetParam)
     }
   }, [initialDatasetParam, datasets])
@@ -169,11 +170,12 @@ function RoteamentoPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Badge variant="secondary">Etapa 2 · Núcleo GraphCore + Minimal API</Badge>
+            <Badge variant="secondary">
+              Etapa 2 · Núcleo GraphCore + Minimal API
+            </Badge>
             {datasetDetalhe && (
               <Badge variant="outline" className="font-mono text-xs">
                 {datasetDetalhe.id}
@@ -184,8 +186,8 @@ function RoteamentoPage() {
             Planejamento e Visualização de Rotas Logísticas
           </h1>
           <p className="text-sm text-muted-foreground">
-            Configure a frota, escolha o critério de otimização (Distância, Tempo
-            ou Custo Operacional) e compare a heurística inicial com o
+            Configure a frota, escolha o critério de otimização (Distância,
+            Tempo ou Custo Operacional) e compare a heurística inicial com o
             refinamento 2-Opt.
           </p>
         </div>
@@ -198,7 +200,6 @@ function RoteamentoPage() {
         </Link>
       </div>
 
-      {/* API Dataset Error Banner */}
       {errorDatasets && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           <div className="flex items-center gap-2">
@@ -217,9 +218,7 @@ function RoteamentoPage() {
         </div>
       )}
 
-      {/* Main Split Workspace */}
       <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)]">
-        {/* Left Panel: Configuration Form */}
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <ConfiguracaoFrotaForm
             datasets={datasets}
@@ -238,7 +237,6 @@ function RoteamentoPage() {
           />
         </aside>
 
-        {/* Right Panel: Interactive Graph Map + Metrics + Route Tables */}
         <section className="min-w-0 space-y-6">
           {errorOtimizacao && (
             <div className="flex items-center gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
@@ -247,14 +245,8 @@ function RoteamentoPage() {
             </div>
           )}
 
-          {/* Graph Map */}
           {loadingDetalhe ? (
-            <Card>
-              <CardContent className="flex h-[520px] flex-col items-center justify-center gap-3 text-sm text-muted-foreground">
-                <Loader2 className="size-6 animate-spin text-primary" />
-                <span>Carregando vértices e arestas do cenário...</span>
-              </CardContent>
-            </Card>
+            <RoteamentoCarregandoCard />
           ) : datasetDetalhe ? (
             <GrafoMapaCanvas
               key={datasetDetalhe.id}
@@ -268,21 +260,9 @@ function RoteamentoPage() {
               title={`${datasetDetalhe.name} — Malha Viária e Rotas`}
             />
           ) : (
-            <Card>
-              <CardContent className="flex h-[420px] flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-                <Database className="size-8 opacity-40" />
-                <p className="font-medium text-foreground">
-                  Nenhum cenário carregado
-                </p>
-                <p className="max-w-md">
-                  Inicie a API em <code>http://localhost:5080</code> e selecione
-                  um dataset no painel lateral para visualizar a malha viária.
-                </p>
-              </CardContent>
-            </Card>
+            <RoteamentoVazioCard />
           )}
 
-          {/* Optimization Results */}
           {resultado && datasetDetalhe ? (
             <>
               <MetricasComparativoPanel
@@ -303,43 +283,18 @@ function RoteamentoPage() {
             </>
           ) : (
             datasetDetalhe && (
-              <Card className="border-dashed">
-                <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-semibold text-sm">
-                      <Sparkles className="size-4 text-primary" />
-                      Pronto para calcular as rotas de {datasetDetalhe.name}
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Ajuste os parâmetros de frota, prioridade ou critério à
-                      esquerda e clique em <strong>Otimizar Rotas</strong> para
-                      executar BFS, Dijkstra, Vizinho Mais Próximo e 2-Opt na
-                      API.
-                    </p>
-                  </div>
-                  <Button
-                    type="button"
-                    disabled={loadingOtimizacao}
-                    onClick={() =>
-                      void onOtimizar({
-                        datasetId: datasetDetalhe.id,
-                        criterioOtimizacao: criterio,
-                        pesoPrioridade,
-                        frota,
-                      })
-                    }
-                  >
-                    {loadingOtimizacao ? (
-                      <>
-                        <Loader2 className="size-4 animate-spin" />
-                        Otimizando...
-                      </>
-                    ) : (
-                      'Executar Otimização Agora'
-                    )}
-                  </Button>
-                </CardContent>
-              </Card>
+              <RoteamentoPromptCard
+                datasetName={datasetDetalhe.name}
+                loadingOtimizacao={loadingOtimizacao}
+                onOtimizarAgora={() =>
+                  void onOtimizar({
+                    datasetId: datasetDetalhe.id,
+                    criterioOtimizacao: criterio,
+                    pesoPrioridade,
+                    frota,
+                  })
+                }
+              />
             )
           )}
         </section>

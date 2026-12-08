@@ -148,21 +148,21 @@ export const CRITERIO_METADATA: Record<
 }
 
 export const VEHICLE_ROUTE_COLORS = [
-  '#2563eb', // blue-600
-  '#059669', // emerald-600
-  '#d97706', // amber-600
-  '#7c3aed', // violet-600
-  '#db2777', // pink-600
-  '#0891b2', // cyan-600
-  '#ea580c', // orange-600
-  '#4f46e5', // indigo-600
-  '#65a30d', // lime-600
-  '#0d9488', // teal-600
-  '#c026d3', // fuchsia-600
-  '#b45309', // amber-700
-  '#1d4ed8', // blue-700
-  '#15803d', // green-700
-  '#9333ea', // purple-600
+  '#2563eb',
+  '#059669',
+  '#d97706',
+  '#7c3aed',
+  '#db2777',
+  '#0891b2',
+  '#ea580c',
+  '#4f46e5',
+  '#65a30d',
+  '#0d9488',
+  '#c026d3',
+  '#b45309',
+  '#1d4ed8',
+  '#15803d',
+  '#9333ea',
 ] as const
 
 export function getVehicleColor(index: number): string {

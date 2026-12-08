@@ -22,12 +22,20 @@ async function extractErrorMessage(response: Response): Promise<string> {
     const contentType = response.headers.get('content-type') ?? ''
     if (contentType.includes('application/json') || contentType.includes('problem+json')) {
       const data = (await response.json()) as {
+        erro?: string
         message?: string
         detail?: string
         title?: string
         error?: string
       }
-      return data.message ?? data.detail ?? data.error ?? data.title ?? fallback
+      return (
+        data.erro ??
+        data.message ??
+        data.detail ??
+        data.error ??
+        data.title ??
+        fallback
+      )
     }
     const text = (await response.text()).trim()
     return text.length > 0 ? text : fallback
