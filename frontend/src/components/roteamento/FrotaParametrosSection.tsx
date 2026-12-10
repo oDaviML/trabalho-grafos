@@ -48,7 +48,7 @@ export function FrotaParametrosSection({
             <NumericInput
               id="capacidade-max"
               min={1}
-              step={50}
+              step="any"
               value={frota.capacidadeMaximaKg}
               onValueChange={(v) => updateField('capacidadeMaximaKg', v)}
               className="tabular-nums"
@@ -60,7 +60,7 @@ export function FrotaParametrosSection({
             <NumericInput
               id="autonomia-max"
               min={1}
-              step={50}
+              step="any"
               value={frota.autonomiaMaximaKm}
               onValueChange={(v) => updateField('autonomiaMaximaKm', v)}
               className="tabular-nums"
