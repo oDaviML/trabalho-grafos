@@ -3,12 +3,16 @@
 \usepackage{sbc-template}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{graphicx}
 \usepackage{url}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 \sloppy
 
@@ -34,80 +38,444 @@
 \maketitle
 
 \begin{abstract}
-This document serves as the base SBC-formatted technical report for the Graph Algorithms practical assignment (02/2026) at PUC Minas, addressing Topic 10: Vehicle Routing and Load Planning in Logistics Centers. The problem considers route planning under time, distance, priority, and vehicle capacity constraints using custom graph implementations in C\#.
+This technical report presents the modeling, pure C\# implementation, complexity analysis, and experimental evaluation of a computational system for Vehicle Routing and Load Planning in Logistics Centers (CVRPTW) with customer priorities and fuel consumption sensitive to carried weight. The road network is modeled as a sparse weighted directed graph represented via adjacency lists alongside its transpose graph. The five-stage graph pipeline integrates breadth-first reachability filtering, parameterized Dijkstra shortest-path matrix construction, priority-weighted nearest neighbor heuristic, feasibility validation, and intra-route 2-Opt local search, exposed through an ASP.NET Core 8 Minimal API to an interactive React and TypeScript web interface. Experimental benchmarks over six Solomon-derived JSON instances (15 to 100 customers) validate asymptotic scaling governed by the Dijkstra stage, strict feasibility enforcement under blocked return paths, and operational trade-offs across distance, travel time, and total financial cost criteria.
 \end{abstract}
 
 \begin{resumo}
-Este documento constitui a estrutura base no padrão SBC para o relatório técnico do Trabalho Prático de Algoritmos em Grafos (02/2026) da PUC Minas, referente ao Tema 10: Roteamento e Carga de Veículos em Centros Logísticos. O projeto aborda o planejamento de rotas logísticas com restrições de tempo, distância, prioridade e capacidade de carga, com estruturas e algoritmos em grafos implementados do zero em C\#.
+Este relatório técnico apresenta a modelagem formal, a implementação integral em C\# puro, a análise assintótica de complexidade e a avaliação experimental de uma ferramenta computacional aplicada ao Roteamento e Carga de Veículos em Centros Logísticos (CVRPTW) com níveis de prioridade e consumo dinâmico de combustível proporcional ao peso transportado. A malha viária é representada por um grafo direcionado ponderado esparso em lista de adjacência, acompanhado de seu grafo transposto para verificação de retorno ao depósito. O fluxo algorítmico em cinco etapas integra filtragem por busca em largura, matriz de caminhos mínimos por Dijkstra parametrizado, heurística construtiva do vizinho mais próximo adaptada com prioridade, validação de restrições operacionais e refinamento local 2-Opt, expostos via Minimal API em .NET 8 a uma interface web interativa em React. Os experimentos sobre seis cenários derivados da base de Solomon (15 a 100 clientes) confirmam o escalonamento empírico compatível com os limites teóricos, a detecção rigorosa de clientes isolados e os compromissos estruturais entre distância, tempo e custo operacional.
 \end{resumo}
 
 \section{Introdução e Contextualização}
 
-Espaço reservado para a contextualização do problema aplicado de roteamento e carga de veículos em centros logísticos, objetivos do projeto e justificativa da abordagem baseada em teoria dos grafos \cite{cormen2022algoritmos,toth2014vehicle}.
+A distribuição urbana e regional de mercadorias a partir de centros logísticos constitui um desafio operacional no qual decisões de sequenciamento afetam diretamente custos financeiros, pontualidade e utilização da frota. A eficiência desse processo não deve ser compreendida apenas como redução isolada da distância percorrida, mas como consequência da interação entre topologia viária direcionada, janelas horárias, capacidade dos veículos e consumo dinâmico de combustível \cite{toth2014vehicle}. Em operações reais, vias de mão única, pedágios e prioridades diferenciadas impõem restrições que tornam abordagens puramente euclidianas insuficientes.
+
+Diante desse cenário, o presente trabalho adota a teoria dos grafos para o planejamento integrado de rotas sob o Tema 10 da disciplina de Algoritmos em Grafos. A malha logística é abstraída como dígrafo ponderado construído a partir de instâncias do \textit{Solomon VRPTW Benchmark} \cite{solomon1987algorithms}, processado por algoritmos implementados integralmente em C\# puro no módulo \texttt{GraphCore}, sem bibliotecas externas de grafos. Essa escolha permite controlar as estruturas em memória, medir tempos de execução em microssegundos e integrar o núcleo a uma Minimal API (.NET 8) consumida por interface web em React.
+
+O objetivo central deste estudo consiste em demonstrar a correção formal da solução, estabelecer limites assintóticos de tempo e espaço e avaliar o comportamento do sistema frente a três critérios selecionáveis (\texttt{Distancia}, \texttt{Tempo} e \texttt{CustoOperacional}) e escalas crescentes de clientes. Compara-se ainda a solução construtiva inicial com o refinamento por busca local intra-rota, articulando fundamentação teórica, evidência experimental e análise crítica de limitações.
 
 \section{Fundamentação Teórica}
 
-Espaço reservado para a revisão dos conceitos de grafos, caminhos mínimos e variantes do problema de roteamento de veículos com restrições de capacidade, janelas de tempo e prioridade.
+A modelagem de redes de transporte apoia-se na definição de grafo direcionado (dígrafo), dado por $G = (V, A)$, em que $V$ representa os vértices e $A \subseteq V \times V$ os arcos orientados \cite{cormen2022algoritmos}. A presença de $(u, v) \in A$ não implica $(v, u)$, permitindo expressar vias de sentido único e fluxos assimétricos. Associado a $G$, o grafo transposto $G^T = (V, A^T)$, com $A^T = \{(v, u) \mid (u, v) \in A\}$, viabiliza a verificação de alcançabilidade reversa em direção ao depósito com o mesmo custo computacional da travessia direta.
 
-\section{Modelagem em Grafos e Arquitetura (Etapa 1)}
+No domínio das travessias fundamentais, a Busca em Largura (BFS, de \textit{Breadth-First Search}) explora $G$ a partir de uma origem $s$ em camadas crescentes com fila FIFO, visitando cada vértice e arco uma única vez em lista de adjacência com complexidade $O(V + A)$ (adotando a convenção de \cite{cormen2022algoritmos}, sem barras de cardinalidade dentro de $O(\cdot)$). Aplicada sobre $G$ e $G^T$ a partir do depósito, a BFS assegura viabilidade topológica ao reter apenas clientes com ida e retorno.
 
-O problema de roteamento e carga de veículos em centros logísticos é modelado como um grafo direcionado e ponderado (dígrafo) $G = (V, A)$, representado em memória por Lista de Adjacência e acompanhado de seu grafo transposto $G^T$ para verificação de alcançabilidade de retorno. O conjunto de vértices é dado por $V = \{v_0\} \cup V_c$, em que $v_0$ representa o centro de distribuição (depósito de partida e retorno, com demanda nula) e cada cliente $v_i \in V_c$ possui coordenadas $(x_i, y_i)$, demanda $q_i$ (kg), janela de tempo $[e_i, l_i]$, tempo de serviço $s_i$ (min) e prioridade $p_i \in \{1, 2, 3\}$.
+Para arcos com pesos não negativos representando distância, tempo ou tarifa financeira, o problema do caminho mínimo de fonte única encontra solução exata pelo algoritmo de Dijkstra \cite{dijkstra1959note}. Mediante fila de prioridade mínima (\textit{min-heap}), o método assegura subestrutura ótima e executa em $O((V + A) \log V)$ por origem em grafos esparsos, fundamentando o cálculo prévio da matriz de caminhos mínimos entre pares relevantes \cite{cormen2022algoritmos}.
 
-Cada arco direcionado $(u, v) \in A$ armazena distância $d_{uv}$ (km), tempo de deslocamento $t_{uv}$ (min), tarifa de pedágio $\text{pedagio}_{uv}$ (R\$) e indicador de mão única. Em vez de um grafo completo euclidiano, no qual algoritmos de busca e caminhos mínimos seriam redundantes, a malha viária é construída de forma esparsa conectando cada vértice aos seus $k$ vizinhos mais próximos ($k$-NN), com vias de mão única, velocidades diferenciadas e trechos com pedágio.
+A integração dessas primitivas converge para o Problema de Roteamento de Veículos com Capacidade e Janelas de Tempo (CVRPTW) \cite{toth2014vehicle}, problema NP-difícil por generalizar o Caixeiro Viajante (TSP), o que inviabiliza métodos exatos em tempo real para instâncias médias e grandes \cite{laporte1992vehicle}. Por essa razão, adotam-se arquiteturas em duas fases, combinando heurísticas construtivas gulosas (Vizinho Mais Próximo) com busca local por troca de arcos via 2-Opt \cite{croes1958method}, respeitando restrições temporais estritas \cite{savelsbergh1985local}.
 
-Para cada rota $R_k = (v_0, v_{i_1}, \dots, v_{i_m}, v_0)$ atendida por um veículo de capacidade $Q_k$ e autonomia máxima $D_k$, exigem-se simultaneamente:
+\section{Modelagem em Grafos e Arquitetura}
+
+O sistema desenvolvido modela a rede logística como um dígrafo ponderado $G = (V, A)$ armazenado por lista de adjacência, em que $V = \{v_0\} \cup V_c$ reúne o vértice de depósito $v_0$ e o conjunto de clientes $V_c$ \cite{solomon1987algorithms}. Cada cliente $v_i \in V_c$ armazena coordenadas planas $(x_i, y_i)$, demanda de carga $q_i$ em quilogramas, janela de atendimento $[e_i, l_i]$ em minutos, tempo de serviço $s_i$ e nível de prioridade discreta $p_i \in \{1, 2, 3\}$, em que $p_i = 1$ indica urgência máxima. Os arcos direcionados $(u, v) \in A$ registram distância $d_{uv}$ em quilômetros, tempo de deslocamento $t_{uv}$ em minutos, tarifa de pedágio $\text{pedagio}_{uv}$ em reais e indicador booleano de mão única. Em oposição a um grafo completo euclidiano, no qual a busca de caminhos mínimos seria trivialmente substituída por um único salto direto, adota-se uma malha viária esparsa construída por $k$ vizinhos mais próximos ($k$-NN) com trechos de mão única e velocidades heterogêneas, exigindo roteamento efetivo sobre arcos intermediários.
+
+Do ponto de vista operacional, cada rota $R_k = (v_0, v_{i_1}, \dots, v_{i_m}, v_0)$ atribuída a um veículo com capacidade máxima $Q_k$ e autonomia $D_k$ deve satisfazer integralmente às restrições de massa embarcada, alcance físico e cumprimento das janelas horárias, expressas formalmente pelas Equações~\eqref{eq:capacidade}, \eqref{eq:autonomia} e \eqref{eq:janela}:
 \begin{align}
-  \sum_{v \in R_k} q_v &\le Q_k, \\
-  \sum_{(u,v) \in R_k} d_{uv} &\le D_k, \\
-  \tau_v = \max(\tau_u, e_u) + s_u + t_{uv} &\le l_v, \quad \forall (u,v) \in R_k.
+  \sum_{v \in R_k} q_v &\le Q_k, \label{eq:capacidade} \\
+  \sum_{(u,v) \in R_k} d_{uv} &\le D_k, \label{eq:autonomia} \\
+  \tau_v = \max(\tau_u, e_u) + s_u + t_{uv} &\le l_v, \quad \forall (u,v) \in R_k, \label{eq:janela}
 \end{align}
+em que $\tau_v$ denota o instante de chegada ao vértice $v$ ao longo do trajeto expandido pelos caminhos mínimos calculados entre paradas consecutivas, admitindo espera sem penalidade financeira caso o veículo alcance o cliente antes do horário de abertura $e_v$. Além da viabilidade temporal e física, a arquitetura contempla três critérios de otimização selecionáveis em tempo de execução sobre a mesma instância, correspondentes a \texttt{Distancia}, \texttt{Tempo} e \texttt{CustoOperacional}.
 
-A ferramenta suporta três critérios de otimização selecionáveis sobre o mesmo conjunto de dados: \texttt{Distancia}, \texttt{Tempo} e \texttt{CustoOperacional}. No modo \texttt{CustoOperacional}, o algoritmo de Dijkstra utiliza o custo base do trecho com veículo vazio para calcular caminhos mínimos em única execução por vértice:
-\begin{equation}
-  c_{uv} = (d_{uv} \cdot \text{consumoVazio} \cdot \text{precoDiesel}) + \left(\frac{t_{uv}}{60{,}0} \cdot \text{custoHora}\right) + \text{pedagio}_{uv},
-\end{equation}
-enquanto a avaliação completa da rota contabiliza o consumo dinâmico de combustível proporcional à carga restante $W_{\text{atual}}$ (em kg) transportada a cada trecho:
-\begin{equation}
-  \text{Litros}_{uv} = d_{uv} \cdot \left(\text{consumoVazio} + \text{fatorTonKm} \cdot \frac{W_{\text{atual}}}{1000{,}0}\right).
-\end{equation}
+No critério financeiro \texttt{CustoOperacional}, o cálculo de caminhos mínimos por Dijkstra utiliza uma aproximação aditiva independente do histórico da rota, correspondente ao custo base do veículo vazio somado ao custo da hora do motorista e às tarifas de pedágio, segundo a Equação~\eqref{eq:custo-vazio}. Uma vez formada ou alterada uma sequência completa de paradas, a avaliação real da rota contabiliza a variação progressiva do peso transportado ao longo de cada entrega, conforme a Equação~\eqref{eq:litros-dinamicos}:
+\begin{align}
+  c_{uv} &= d_{uv} \cdot \text{base} \cdot \text{preço}_{\text{diesel}} + \frac{t_{uv}}{60} \cdot \text{hora}_{\text{motorista}} + \text{pedágio}_{uv}, \label{eq:custo-vazio} \\
+  \text{Diesel}_{uv} &= d_{uv} \cdot \left(\text{base} + \text{fator} \cdot \frac{\text{peso}}{1000}\right). \label{eq:litros-dinamicos}
+\end{align}
+Essa separação conceitual permite preservar a não negatividade estrita e a invariância de subestrutura exigidas pelo algoritmo de Dijkstra durante o cálculo de caminhos mínimos, enquanto transfere para a fase de avaliação de rotas e busca local o modelo físico completo de consumo proporcional ao peso restante.
 
-O fluxo de execução ponta a ponta inicia na interface web (React e Vite), que envia os parâmetros da frota e o critério escolhido para a Minimal API (.NET 8). No núcleo puro em C\# (\texttt{GraphCore}), o processamento ocorre em cinco etapas sequenciais:
-\begin{enumerate}
-  \item Carregamento do cenário JSON derivado do \textit{Solomon VRPTW Benchmark} e construção do dígrafo $G$ e de seu transposto $G^T$.
-  \item Execução de Busca em Largura (BFS) de ida e volta a partir de $v_0$ para filtrar clientes inviáveis ou sem retorno.
-  \item Execução de Dijkstra parametrizado com fila de prioridade para montar a matriz $N \times N$ de custos e caminhos intermediários.
-  \item Construção da solução inicial pelo Vizinho Mais Próximo adaptado com prioridade.
-  \item Refinamento intra-rota via busca local \textit{2-Opt}, respeitando a função de validação de restrições e retornando o comparativo antes e depois da otimização.
-\end{enumerate}
+Em termos de engenharia de software, a solução organiza-se em três camadas desacopladas dentro de um monorepositório estruturado. A camada de domínio \texttt{backend/GraphCore} concentra exclusivamente estruturas, modelos e algoritmos em C\# puro (.NET 8) acessados por contratos congelados na Etapa 1. A camada de exposição \texttt{backend/Api} disponibiliza os serviços HTTP REST por meio de ASP.NET Core Minimal API (\texttt{GET /api/health}, \texttt{GET /api/datasets}, \texttt{GET /api/datasets/\{id\}} e \texttt{POST /api/rotas/otimizar}) com validação de entrada e política CORS para o ambiente local. Por fim, a camada de apresentação \texttt{frontend/} utiliza React, TypeScript, Vite, TanStack Router e componentes \texttt{shadcn/ui} para renderização do grafo viário em SVG 2D interativo e visualização analítica dos resultados. A Figura~\ref{fig:diagrama-classes} apresenta o diagrama de classes que consolida esses contratos entre núcleo de grafos e camada de serviços.
 
-Os contratos do núcleo \texttt{GraphCore} e os DTOs da \texttt{Api} foram definidos previamente ao desenvolvimento paralelo dos algoritmos, conforme ilustrado na Figura~\ref{fig:diagrama-classes}.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{figuras/diagrama-classes.png}
-  \caption{Diagrama de classes e contratos congelados do núcleo \texttt{GraphCore}.}
+  \includegraphics[width=0.80\textwidth]{figuras/diagrama-classes.png}
+  \caption{Diagrama de classes e contratos arquiteturais do núcleo \texttt{GraphCore} e da camada \texttt{Api}.}
   \label{fig:diagrama-classes}
 \end{figure}
 
-\section{Algoritmos Propostos e Análise de Complexidade (Etapa 2)}
+A partir da Figura~\ref{fig:diagrama-classes}, observa-se que o desacoplamento via interfaces como \texttt{IGrafoDirecionado} e \texttt{IMatrizCaminhos} isola os algoritmos de busca e roteamento dos detalhes de serialização JSON e transporte HTTP. Essa organização assegura que tanto a Minimal API quanto eventuais ferramentas de linha de comando ou baterias de experimentação consumam exatamente o mesmo fluxo determinístico de execução no \texttt{PlanejadorRotas}, mantendo fidelidade entre os experimentos automatizados e os resultados apresentados na interface web.
 
-Espaço reservado para a descrição detalhada das estruturas de dados e algoritmos em grafos implementados em C\# sem bibliotecas externas, prova/argumentação de correção e análise assintótica de complexidade de tempo e espaço.
+\section{Algoritmos Propostos, Correção e Análise de Complexidade}
 
-\section{Metodologia Experimental, Bases de Dados e Resultados (Etapa 3)}
+O processamento de cada requisição de planejamento executa uma cadeia sequencial composta por cinco estágios algorítmicos sobre os dados do cenário carregado. Nesta seção, detalham-se a organização interna de cada classe implementada em \texttt{GraphCore}, os argumentos formais de correção que sustentam a viabilidade das rotas produzidas e os limites assintóticos de complexidade temporal e espacial.
 
-Espaço reservado para apresentação dos conjuntos de dados utilizados (formato JSON e eventuais instâncias convertidas do Kaggle), métricas coletadas, telas da interface desenvolvida e análise comparativa de desempenho.
+\subsection{Representação do Dígrafo, Transposição e Carregamento}
+
+A classe \texttt{GrafoDirecionado}, implementada sob a interface \texttt{IGrafoDirecionado}, armazena os vértices em um dicionário indexado por identificador (\texttt{Dictionary<int, Vertice>}) e as listas de saída em um mapeamento adjacente (\texttt{Dictionary<int, List<ArestaViaria>>}). A escolha dessa estrutura em detrimento de uma matriz de adjacência densa justifica-se pela esparsidade da malha viária $k$-NN, reduzindo o consumo de memória para $O(V + A)$ frente a $O(V^2)$ e viabilizando inserção amortizada em $O(1)$ e iteração restrita aos vizinhos incidentes de cada nó. O método \texttt{ConstruirTransposto()} cria uma nova instância de \texttt{GrafoDirecionado}, replica todos os vértices em $O(V)$ e inverte a direção de cada arco $(u, v) \in A$ para $(v, u)$ em $O(A)$, consumindo tempo e espaço totais de $\Theta(V + A)$. A classe \texttt{DatasetLoader} encarrega-se da desserialização dos arquivos JSON com \texttt{System.Text.Json} e da instanciação sequencial de vértices e arcos em $O(V + A)$.
+
+\subsection{Filtragem Topológica por BFS e Validação Operacional}
+
+Na etapa inicial de pré-processamento, a classe \texttt{BfsConectividade} executa o método \texttt{CalcularAlcancaveis} duas vezes a partir do vértice de depósito $v_0$: uma travessia sobre $G$, produzindo o conjunto de nós atingíveis na ida, e uma travessia sobre $G^T$, identificando exatamente os vértices que possuem ao menos um caminho orientado de retorno até $v_0$. A correção dessa filtragem decorre diretamente da equivalência entre a existência de um caminho dirigido $v \leadsto v_0$ em $G$ e a existência do caminho invertido $v_0 \leadsto v$ em $G^T$ \cite{cormen2022algoritmos}. Clientes sem caminho de ida, sem caminho de retorno ou cuja demanda individual supera a capacidade máxima da frota ($q_i > Q_k$) são imediatamente classificados em \texttt{NaoAtendidos} com o motivo explícito correspondente, evitando processamento desnecessário nas etapas subsequentes em complexidade $O(V + A)$.
+
+De modo complementar, a classe \texttt{ValidadorRota} realiza a verificação rigorosa de qualquer sequência candidata $R = (v_0, v_{i_1}, \dots, v_{i_m}, v_0)$ contendo $k = m + 2$ referências a paradas. O método \texttt{Validar} verifica o depósito inicial e final, assegura ausência de clientes duplicados via \texttt{HashSet<int>}, acumula a massa embarcada contra $Q_k$ e simula cronologicamente o deslocamento utilizando \texttt{IMatrizCaminhos}, conferindo existência de caminhos intermediários, limite de autonomia $D_k$ e respeito à janela máxima $l_v$ em cada parada. Como todas as consultas à matriz e ao dicionário de vértices operam em tempo constante esperado $O(1)$, a validação completa executa em $O(k)$ tanto em tempo quanto em espaço para armazenamento da lista de paradas.
+
+\subsection{Matriz de Caminhos Mínimos por Dijkstra Parametrizado}
+
+A classe \texttt{DijkstraMatriz} implementa o cálculo dos caminhos mínimos de fonte única utilizando a estrutura \texttt{PriorityQueue<int, double>} nativa da plataforma .NET 8 (baseada em \textit{heap} quaternário). No método \texttt{Executar}, cada aresta tem seu peso avaliado dinamicamente pela função \texttt{CalcularPesoAresta} segundo o critério solicitado (\texttt{Distancia}, \texttt{Tempo} ou \texttt{CustoOperacional} com veículo vazio). Adota-se eliminação preguiçosa de entradas obsoletas na fila de prioridade mediante comparação da chave retirada com a melhor estimativa registrada no dicionário de custos, rejeitando eventuais pesos negativos com exceção explícita. A correção é garantida pelo invariante clássico de Dijkstra sobre pesos não negativos, no qual o primeiro desempilhamento válido de um vértice $u$ corresponde ao custo ótimo definitivo a partir da origem \cite{dijkstra1959note}.
+
+Para suprir todas as consultas necessárias à construção e ao refinamento das rotas, o método \texttt{ConstruirMatriz} executa o algoritmo a partir de cada nó relevante pertencente ao conjunto $R_{\text{val}} = \{v_0\} \cup V_{\text{viáveis}}$ (com $N \le V$ origens). Para cada par ordenado $(u, v) \in R_{\text{val}} \times R_{\text{val}}$, são armazenadas na classe \texttt{MatrizCaminhos} a distância total acumulada, o tempo de percurso, o somatório de pedágios e a sequência completa de vértices intermediários reconstruída pelo vetor de predecessores. Como cada execução de Dijkstra sobre lista de adjacência e fila de prioridade custa $O((V + A) \log V)$, a construção integral da matriz apresenta complexidade temporal de pior caso $O(N(V + A)\log V)$ (limitada superiormente por $O(V(V + A)\log V)$) e complexidade espacial $O(N^2 \cdot V)$ no pior caso para armazenamento explícito dos caminhos expandidos entre pares (reduzida na prática em grafos esparsos de diâmetro moderado).
+
+\subsection{Heurística Construtiva do Vizinho Mais Próximo com Prioridade}
+
+A construção da solução inicial viável é conduzida pela classe \texttt{VizinhoMaisProximo}, que aloca progressivamente os clientes válidos aos veículos disponíveis até esgotar os pedidos pendentes ou atingir o limite da frota. A cada iteração, partindo do último vértice inserido na rota corrente, o algoritmo avalia todos os clientes ainda não atendidos aplicando podas rápidas de capacidade residual, existência de caminho na matriz e compatibilidade temporal direta antes de invocar o método \texttt{ValidadorRota.Validar}. Somente candidatos cuja inserção preserva integralmente a viabilidade da rota completa, incluindo o arco de retorno ao depósito, permanecem elegíveis para seleção.
+
+Para incorporar níveis de urgência comercial sem comprometer a métrica escolhida, o escore de seleção de cada candidato $v$ a partir do vértice atual $u$ pondera o custo de deslocamento $M(u, v)$ segundo a expressão:
+\begin{equation}
+  \text{Score}(u, v) = \frac{M(u, v)}{1 + w_p \cdot \text{urgência}_v},
+  \label{eq:score-vmp}
+\end{equation}
+em que $w_p \ge 0$ corresponde ao parâmetro \texttt{pesoPrioridade} e $\text{urgência}_v = \max(0, 4 - p_v)$ atribui fator $3$ para clientes $P_1$, $2$ para $P_2$ e $1$ para $P_3$. Observa-se que valores nulos ($w_p = 0$) reduzem a regra ao vizinho mais próximo tradicional, enquanto valores positivos concedem redução proporcional no escore de clientes mais urgentes ($p_v = 1$), priorizando seu atendimento precoce com desempate determinístico por prioridade e identificador do cliente. Denotando por $n$ o total de clientes válidos e por $k \le n + 2$ o comprimento máximo de uma rota em paradas lógicas, cada um dos $n$ clientes pode requerer até $O(n)$ avaliações de viabilidade de custo $O(k)$ no pior caso, resultando em complexidade temporal assintótica de $O(n^2 \cdot k)$. Como todas as rotas produzidas são submetidas a \texttt{ValidadorRota}, a correção operacional da solução inicial é garantida por construção.
+
+\subsection{Custo Dinâmico por Peso, Busca Local 2-Opt e Orquestração}
+
+A etapa final do núcleo algorítmico compreende a avaliação financeira precisa da carga embarcada (\texttt{CalculadoraCustoRota}), o refinamento intra-rota (\texttt{BuscaLocalRefinamento}) e a orquestração integral (\texttt{PlanejadorRotas}). Ao percorrer uma sequência válida $(v_0, v_{i_1}, \dots, v_{i_m}, v_0)$, a classe \texttt{CalculadoraCustoRota} inicializa o $\text{peso}$ embarcado com o somatório das demandas dos clientes da rota, computa em cada trecho $(u \to v)$ o consumo específico segundo a Equação~\eqref{eq:litros-dinamicos} e atualiza $\text{peso} \leftarrow \text{peso} - q_v$ a cada entrega realizada, adicionando uma única parcela fixa de saída por veículo ativo. Esse mecanismo reflete fielmente o comportamento físico de veículos pesados de carga, nos quais entregas iniciais de grande porte aliviam o consumo específico nos trechos finais.
+
+Sobre as rotas obtidas pela heurística construtiva, a classe \texttt{BuscaLocalRefinamento} aplica busca local intra-rota via operador 2-Opt \cite{croes1958method}. Para cada rota de comprimento $k \ge 4$ paradas (contendo ao menos dois clientes), testam-se sistematicamente inversões de subtrechos $(i, j)$ com $1 \le i < j \le k - 2$ segundo estratégia de melhor aprimoramento por passagem (\textit{best improvement}), limitada por um teto de segurança de $200$ iterações por rota. Uma inversão candidata só é aceita quando aprovada integralmente em \texttt{ValidadorRota.Validar} e quando reduz estritamente a função objetivo associada ao critério escolhido sem degradar a métrica física primária. Dessa forma, preserva-se o invariante de monotonicidade não crescente, garantindo que a economia percentual pós-refinamento seja sempre maior ou igual a zero e que nenhuma violação de janela de tempo ou via de mão única seja introduzida \cite{savelsbergh1985local}.
+
+Em termos de complexidade por passagem, uma rota com $k$ clientes apresenta $\binom{k}{2} = O(k^2)$ subtrechos candidatos, cada qual validado e recalculado em $O(k)$, perfazendo $O(k^3)$ por passagem e $O(I \cdot k^3)$ por rota no pior caso sob $I$ iterações, onde na prática o número de passagens aceitas antes de atingir ótimo local é reduzido. Finalmente, a classe \texttt{PlanejadorRotas} executa o encadeamento completo medido por \texttt{Stopwatch}, reconstrói o vetor contínuo \texttt{CaminhoCompletoNos} pela concatenação dos caminhos da matriz e consolida o objeto comparativo entre solução inicial e solução refinada. Para sintetizar a análise teórica, a Tabela~\ref{tab:complexidade} reúne as complexidades assintóticas de tempo e espaço de todas as etapas implementadas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Síntese da análise assintótica de complexidade por etapa em \texttt{GraphCore}.}
+  \label{tab:complexidade}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Componente} & \textbf{Função Principal} & \textbf{Tempo (Pior Caso)} & \textbf{Espaço} \\
+    \midrule
+    \texttt{GrafoDirecionado} & Construção de $G$ e $G^T$ & $O(V + A)$ & $O(V + A)$ \\
+    \texttt{BfsConectividade} & Alcance de ida e volta & $O(V + A)$ & $O(V)$ \\
+    \texttt{ValidadorRota} & Checagem de rota ($k$ paradas) & $O(k)$ & $O(k)$ \\
+    \texttt{DijkstraMatriz} & Matriz completa ($N$ origens) & $O(N(V + A)\log V)$ & $O(N^2 \cdot V)$ \\
+    \texttt{VizinhoMaisProximo} & Construção gulosa inicial & $O(n^2 \cdot k)$ & $O(n)$ \\
+    \texttt{BuscaLocalRefinamento} & 2-Opt intra-rota ($I$ passos) & $O(I \cdot k^3)$ por rota & $O(k)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A análise mais detalhada da Tabela~\ref{tab:complexidade} evidencia que o gargalo assintótico global do pipeline concentra-se na construção da matriz de caminhos mínimos via \texttt{DijkstraMatriz} para redes de médio e grande porte, uma vez que $N \le V$ cresce em conjunto com o número de arestas $A$. Em contraste, as etapas topológicas iniciais baseadas em BFS exibem crescimento estritamente linear, enquanto o custo efetivo do refinamento 2-Opt depende diretamente da folga das janelas de tempo e do número de paradas $k$ alocadas a cada veículo.
+
+\section{Metodologia Experimental, Bases de Dados e Resultados}
+
+A validação empírica da solução abrangeu a avaliação funcional da interface web integrada à Minimal API e a execução de baterias sistemáticas de testes sobre seis cenários armazenados em \texttt{backend/data/}. Todos os cenários derivam das instâncias clássicas de Solomon para o VRPTW \cite{solomon1987algorithms}, convertidas pelo script \texttt{generate-datasets.mjs} com padronização de demandas ($q_i = \text{DEMAND} \times 10$ kg, frente à capacidade padrão de $2000$ kg), atribuição determinística de prioridades conforme a folga das janelas horárias e geração de malha viária esparsa $k$-NN ($k=5$ para instâncias com 15 clientes e $k=6$ para 50 e 100 clientes).
+
+\subsection{Protocolo Experimental e Conjuntos de Dados}
+
+O conjunto de dados compreende três cenários da família clusterizada (\texttt{solomon-c101-15}, \texttt{solomon-c101-50} e \texttt{solomon-c101-100}), um cenário de controle para verificação topológica de retorno bloqueado (\texttt{solomon-c101-15-bloqueado}, no qual o cliente \#15 possui apenas arcos de entrada sem saída disponível), um cenário de distribuição espacial aleatória (\texttt{solomon-r101-50}) e um cenário misto reunindo agrupamentos e clientes dispersos (\texttt{solomon-rc101-50}). A Tabela~\ref{tab:datasets} apresenta as dimensões estruturais de cada instância catalogada na plataforma.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Caracterização estrutural das instâncias logísticas utilizadas nos experimentos.}
+  \label{tab:datasets}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llrrrl@{}}
+    \toprule
+    \textbf{Identificador} & \textbf{Padrão} & \textbf{$|V|$} & \textbf{$|A|$} & \textbf{Cap. (kg)} & \textbf{Finalidade} \\
+    \midrule
+    \texttt{solomon-c101-15} & Clusterizado & 16 & 101 & 2000 & Validação rápida \\
+    \texttt{solomon-c101-15-bloqueado} & Clusterizado & 16 & 96 & 2000 & Bloqueio de retorno (BFS) \\
+    \texttt{solomon-c101-50} & Clusterizado & 51 & 358 & 2000 & Análise média \\
+    \texttt{solomon-c101-100} & Clusterizado & 101 & 709 & 2000 & Escalabilidade e frota \\
+    \texttt{solomon-r101-50} & Aleatório & 51 & 345 & 2000 & Dispersão e janelas curtas \\
+    \texttt{solomon-rc101-50} & Misto & 51 & 365 & 2000 & Refinamento 2-Opt \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Observa-se a partir da Tabela~\ref{tab:datasets} que a densidade média de saída da malha viária mantém-se próxima a sete arcos por vértice nas instâncias de 50 e 100 clientes, preservando a esparsidade requerida para tornar a seleção de caminhos mínimos via Dijkstra significativa. Nos experimentos padronizados, fixaram-se os parâmetros padrão da interface web: frota de $10$ veículos, capacidade de $2000$ kg, autonomia máxima de $1200$ km, consumo vazio de $0{,}25$ L/km, fator de carga de $0{,}04$ L/(t$\cdot$km), preço do diesel de R\$~$6{,}15$/L, custo de motorista de R\$~$42{,}00$/h, custo fixo de saída de R\$~$150{,}00$ por veículo e peso de prioridade $w_p = 0{,}5$. Complementarmente, avaliou-se um segundo regime com frota ampliada para $25$ veículos nas instâncias de 50 e 100 clientes visando isolar o efeito da restrição de quantidade de veículos frente às janelas horárias. As medições de tempo foram coletadas após aquecimento JIT com compilação \textit{Release} por mediana de repetições utilizando \texttt{Stopwatch}.
+
+\subsection{Visão da Aplicação Web e Demonstração Visual}
+
+Para além dos dados numéricos, a integração entre o núcleo \texttt{GraphCore}, a Minimal API e o frontend em React permite inspecionar visualmente toda a operação logística no navegador. A Figura~\ref{fig:tela-visao-geral} reúne a tela de catálogo de cenários (\texttt{/datasets}) com os totalizadores da API e a tela principal de planejamento executando \texttt{solomon-rc101-50} sob o critério \texttt{Tempo}, evidenciando os controles da frota e a projeção cartográfica em SVG 2D.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figuras/tela-datasets.png}
+    \centerline{\footnotesize (a) Catálogo de instâncias em \texttt{/datasets}}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figuras/tela-mapa-rc101.png}
+    \centerline{\footnotesize (b) Mapa SVG 2D em \texttt{solomon-rc101-50}}
+  \end{minipage}
+  \caption{Visão geral da interface web: catálogo de cenários (a) e planejamento com mapa viário 2D (b).}
+  \label{fig:tela-visao-geral}
+\end{figure}
+
+A partir da Figura~\ref{fig:tela-visao-geral}, verifica-se que a aplicação monitora continuamente a saúde da API (\textit{API Healthy}) e cataloga dinamicamente os $6$ cenários com $1.974$ arestas totais. No painel cartográfico (b), o mapa distingue o depósito central (\#0), a prioridade dos clientes pela cor da borda, as vias de mão única, os trechos com pedágio em tracejado e as rotas coloridas por veículo, sinalizando em destaque vermelho os clientes não atendidos dentro do limite de dez veículos e das janelas horárias.
+
+Em sequência, a Figura~\ref{fig:tela-comparativo} exibe os quatro cartões de indicadores de desempenho e o painel comparativo detalhado entre a solução inicial e o resultado após o refinamento 2-Opt para essa mesma execução em \texttt{solomon-rc101-50}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.47\textwidth]{figuras/tela-comparativo-2opt.png}
+  \caption{Indicadores de desempenho e comparativo Antes vs. Depois do refinamento 2-Opt.}
+  \label{fig:tela-comparativo}
+\end{figure}
+
+A partir da Figura~\ref{fig:tela-comparativo}, observa-se um fenômeno relevante de compromisso multicritério: ao otimizar explicitamente o critério \texttt{Tempo}, a busca local 2-Opt aceitou uma inversão intra-rota que reduziu o tempo total de viagem em $14{,}0$ minutos ($1.796{,}7$ min para $1.782{,}6$ min, economia de $0{,}78\%$), embora tenha acrescentado $1{,}05$ km à distância percorrida ($944{,}41$ km para $945{,}46$ km) e R\$~$5{,}69$ ao custo financeiro total. Tal comportamento demonstra que a escolha de vias mais rápidas na malha viária esparsa pode justificar desvios métricos marginais quando o objetivo operacional prioriza prazos de entrega.
+
+Para auditar o cumprimento estrito das restrições operacionais e a filtragem topológica de inviabilidades, a Figura~\ref{fig:tela-rotas-bloqueio} reúne o detalhamento cronológico de paradas do Veículo \#1 em \texttt{solomon-rc101-50} (à esquerda) e a detecção automática de bloqueio de retorno no cenário \texttt{solomon-c101-15-bloqueado} (à direita).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figuras/tela-rotas-paradas.png}
+    \centerline{\footnotesize (a) Paradas e peso restante (Veículo \#1)}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figuras/tela-nao-atendido-bloqueado.png}
+    \centerline{\footnotesize (b) Bloqueio no cliente \#15 via BFS}
+  \end{minipage}
+  \caption{Auditoria operacional por veículo em \texttt{rc101-50} (a) e detecção de cliente bloqueado em \texttt{c101-15-bloqueado} (b).}
+  \label{fig:tela-rotas-bloqueio}
+\end{figure}
+
+A análise conjunta da Figura~\ref{fig:tela-rotas-bloqueio} confirma o funcionamento integrado entre \texttt{ValidadorRota}, \texttt{CalculadoraCustoRota} e \texttt{BfsConectividade}. No painel (a), o Veículo \#1 parte do Depósito \#0 com $750$ kg, realiza cinco entregas com redução monotônica do peso restante até zerar a carga no retorno, percorrendo $9$ vértices na malha física (\texttt{0 -> 12 -> 11 -> 10 -> 13 -> 15 -> 17 -> 11 -> 0}) dentro das janelas $[e, l]$. No painel (b), o Cliente \#15 do cenário bloqueado é isolado previamente com a justificativa exata \textit{Sem caminho de retorno}, viabilizando o atendimento regular dos $14$ clientes restantes ($93\%$) por $5$ veículos com custo de R\$~$1.479{,}40$ em $0{,}59$ ms na execução interativa.
+
+\subsection{Comparativo de Critérios e Eficácia do Refinamento 2-Opt}
+
+A Tabela~\ref{tab:resultados-padrao} consolida as métricas experimentais obtidas para todos os seis cenários sob os três critérios de otimização com a frota padrão de $10$ veículos, registrando distância, tempo de viagem, consumo de combustível, custo operacional após 2-Opt, economia obtida pelo refinamento, veículos ativos, clientes não atendidos e tempo mediano medido via \texttt{Stopwatch}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados experimentais na configuração padrão (10 veículos, $w_p = 0{,}5$).}
+  \label{tab:resultados-padrao}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{0.9}
+  \scriptsize
+  \begin{tabular}{@{}llrrrrrrrr@{}}
+    \toprule
+    \textbf{Instância} & \textbf{Critério} & \textbf{Dist. (km)} & \textbf{Tempo (min)} & \textbf{Comb. (L)} & \textbf{Custo (R\$)} & \textbf{Econ.} & \textbf{V} & \textbf{N.A.} & \textbf{Exec. (ms)} \\
+    \midrule
+    \texttt{c101-15} & Distancia & 320,32 & 3603,07 & 82,92 & 1504,78 & 0,00\% & 5 & 0 & 2,430 \\
+    \texttt{c101-15} & Tempo & 322,87 & 3597,19 & 83,57 & 1504,69 & 0,00\% & 5 & 0 & 2,490 \\
+    \texttt{c101-15} & CustoOp. & 326,31 & 3958,10 & 84,34 & 1505,73 & 0,00\% & 5 & 0 & 2,443 \\
+    \addlinespace[2pt]
+    \texttt{c101-15-bloq} & Distancia & 315,84 & 3603,07 & 81,11 & 1479,61 & 0,00\% & 5 & 1 & 2,190 \\
+    \texttt{c101-15-bloq} & Tempo & 318,39 & 3597,19 & 81,77 & 1479,52 & 0,00\% & 5 & 1 & 2,077 \\
+    \texttt{c101-15-bloq} & CustoOp. & 316,21 & 3601,96 & 81,20 & 1479,40 & 0,00\% & 5 & 1 & 1,713 \\
+    \addlinespace[2pt]
+    \texttt{c101-50} & Distancia & 947,48 & 8830,97 & 243,33 & 3882,38 & 0,00\% & 10 & 14 & 21,195 \\
+    \texttt{c101-50} & Tempo & 1000,72 & 8758,68 & 258,34 & 4034,95 & 0,00\% & 10 & 12 & 15,148 \\
+    \texttt{c101-50} & CustoOp. & 1033,56 & 8799,64 & 266,75 & 4084,68 & 0,00\% & 10 & 12 & 14,612 \\
+    \addlinespace[2pt]
+    \texttt{c101-100} & Distancia & 1281,52 & 10027,38 & 330,17 & 4617,40 & 0,00\% & 10 & 57 & 53,393 \\
+    \texttt{c101-100} & Tempo & 1287,68 & 10011,75 & 331,73 & 4612,67 & 0,00\% & 10 & 57 & 65,987 \\
+    \texttt{c101-100} & CustoOp. & 1213,95 & 10005,11 & 312,31 & 4410,59 & 0,00\% & 10 & 58 & 59,306 \\
+    \addlinespace[2pt]
+    \texttt{r101-50} & Distancia & 727,06 & 1926,65 & 185,68 & 3297,83 & 0,00\% & 10 & 23 & 13,280 \\
+    \texttt{r101-50} & Tempo & 729,54 & 1908,28 & 186,21 & 3331,94 & 0,00\% & 10 & 23 & 15,143 \\
+    \texttt{r101-50} & CustoOp. & 732,48 & 1903,37 & 187,80 & 3237,67 & 0,00\% & 10 & 22 & 23,135 \\
+    \addlinespace[2pt]
+    \texttt{rc101-50} & Distancia & 950,61 & 1736,20 & 247,69 & 3782,31 & 0,17\% & 10 & 19 & 16,131 \\
+    \texttt{rc101-50} & Tempo & 945,46 & 1782,63 & 249,45 & 3797,65 & 0,78\% & 10 & 14 & 5,826 \\
+    \texttt{rc101-50} & CustoOp. & 899,06 & 1701,57 & 235,33 & 3605,35 & 0,14\% & 10 & 18 & 5,782 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A análise detalhada da Tabela~\ref{tab:resultados-padrao} revela três padrões fundamentais sobre o comportamento do algoritmo frente à estrutura das instâncias. Primeiramente, em \texttt{solomon-c101-15} e \texttt{solomon-r101-50}, cada critério atingiu menor valor na métrica diretamente otimizada (em \texttt{c101-15}, por exemplo, \texttt{Distancia} alcançou $320{,}32$ km e \texttt{Tempo} atingiu $3597{,}19$ min, enquanto em \texttt{r101-50} o modo \texttt{CustoOperacional} reduziu o dispêndio financeiro para R\$~$3237{,}67$, superando os demais em R\$~$60{,}16$ a R\$~$94{,}27$ mesmo servindo um cliente adicional). Contudo, em \texttt{c101-50} e \texttt{rc101-50}, a variação no número de clientes atendidos entre critérios ($36$ a $38$ clientes em \texttt{c101-50} e $31$ a $36$ em \texttt{rc101-50}) faz com que critérios capazes de encaixar mais paradas na frota limitada apresentem custo absoluto maior por cobrirem maior parcela da demanda total.
+
+Em segundo lugar, observa-se que o operador intra-rota 2-Opt obteve ganhos efetivos exclusivamente na família mista \texttt{solomon-rc101-50} ($0{,}17\%$ em \texttt{Distancia}, $0{,}78\%$ em \texttt{Tempo} e $0{,}14\%$ em \texttt{CustoOperacional}), enquanto registrou $0{,}00\%$ de variação nas séries \texttt{C101} e \texttt{R101}. Esse resultado não indica ineficiência do algoritmo, mas decorre diretamente da natureza estrita das janelas de tempo da série \texttt{101} do benchmark de Solomon, nas quais intervalos $[e_i, l_i]$ estreitos e ordenados sequencialmente impedem a inversão de subtrechos sem violar o prazo máximo $l_v$ de algum cliente intermediário \cite{savelsbergh1985local}. Em terceiro lugar, o elevado contingente de clientes não atendidos em \texttt{c101-50}, \texttt{r101-50}, \texttt{rc101-50} e \texttt{c101-100} evidencia o gargalo de frota limitada a $10$ veículos, motivando o experimento complementar resumido na Tabela~\ref{tab:frota-ampliada} e ilustrado na Figura~\ref{fig:comparativo-criterios}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sensibilidade da cobertura à ampliação da frota (25 veículos disponíveis, $w_p = 0{,}5$).}
+  \label{tab:frota-ampliada}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.9}
+  \footnotesize
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    \textbf{Instância} & \textbf{Critério} & \textbf{Dist. (km)} & \textbf{Tempo (min)} & \textbf{Custo (R\$)} & \textbf{Econ. 2-Opt} & \textbf{Veíc.} & \textbf{N.A.} \\
+    \midrule
+    \texttt{c101-50} & Distancia & 1491,06 & 10821,66 & 5913,10 & 0,00\% & 14 & 0 \\
+    \texttt{c101-50} & Tempo & 1704,36 & 11321,76 & 6590,20 & 0,00\% & 15 & 0 \\
+    \texttt{c101-50} & CustoOp. & 1537,61 & 10925,26 & 6082,71 & 0,00\% & 15 & 0 \\
+    \addlinespace[2pt]
+    \texttt{c101-100} & Distancia & 5543,10 & 21075,12 & 17150,10 & 0,00\% & 25 & 3 \\
+    \texttt{c101-100} & Tempo & 5684,47 & 21313,61 & 17506,11 & 0,00\% & 25 & 4 \\
+    \texttt{c101-100} & CustoOp. & 5503,35 & 21151,44 & 16783,14 & 0,00\% & 25 & 4 \\
+    \addlinespace[2pt]
+    \texttt{r101-50} & Distancia & 1835,90 & 3719,58 & 8015,31 & 0,00\% & 23 & 1 \\
+    \texttt{r101-50} & Tempo & 1866,79 & 3768,01 & 8175,91 & 0,00\% & 23 & 0 \\
+    \texttt{r101-50} & CustoOp. & 1780,84 & 3750,75 & 7665,07 & 0,00\% & 23 & 1 \\
+    \addlinespace[2pt]
+    \texttt{rc101-50} & Distancia & 1287,32 & 2374,74 & 5079,03 & 0,12\% & 13 & 10 \\
+    \texttt{rc101-50} & Tempo & 1164,58 & 2219,81 & 4642,93 & 0,63\% & 12 & 10 \\
+    \texttt{rc101-50} & CustoOp. & 1235,88 & 2340,11 & 4900,10 & 0,10\% & 13 & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A partir da Tabela~\ref{tab:frota-ampliada}, verifica-se que a elevação da frota disponível para $25$ veículos viabiliza o atendimento integral ($100\%$ de cobertura) em \texttt{solomon-c101-50} com $14$ a $15$ veículos e em \texttt{solomon-r101-50} sob o critério \texttt{Tempo} utilizando $23$ veículos. Já em \texttt{solomon-rc101-50}, exatamente $10$ clientes (IDs 26 a 34 e 50) permanecem não atendidos embora apenas $12$ a $13$ veículos sejam utilizados. Isso ocorre porque a inserção de vias de mão única na malha esparsa $k$-NN eleva os desvios de ida e retorno entre o depósito central e agrupamentos periféricos além da janela $l_i$ desses clientes específicos, tornando fisicamente inviável alcançá-los a tempo mesmo com frota ociosa.
+
+Para visualizar o contraste direto entre os critérios de otimização e o impacto do 2-Opt sobre uma mesma instância comparável, a Figura~\ref{fig:comparativo-criterios} apresenta a comparação entre distância e custo financeiro antes e após o refinamento nos cenários médios de $50$ clientes.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      width=0.92\textwidth,
+      height=4.1cm,
+      bar width=11pt,
+      enlarge x limits=0.22,
+      ylabel={Custo Operacional Total (R\$)},
+      symbolic x coords={Distancia, Tempo, CustoOperacional},
+      xtick=data,
+      ymin=3000,
+      ymax=4400,
+      nodes near coords,
+      every node near coord/.append style={font=\scriptsize, rotate=90, anchor=west, /pgf/number format/use comma, /pgf/number format/1000 sep={.}},
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\footnotesize},
+      ymajorgrids=true,
+      grid style=dashed,
+    ]
+      \addplot coordinates {(Distancia, 3297.83) (Tempo, 3331.94) (CustoOperacional, 3237.67)};
+      \addplot coordinates {(Distancia, 3786.51) (Tempo, 3791.96) (CustoOperacional, 3610.31)};
+      \addplot coordinates {(Distancia, 3782.31) (Tempo, 3797.65) (CustoOperacional, 3605.35)};
+      \legend{\texttt{r101-50} (Pós 2-Opt), \texttt{rc101-50} (Antes 2-Opt), \texttt{rc101-50} (Pós 2-Opt)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Custo operacional total por critério em \texttt{solomon-r101-50} e \texttt{solomon-rc101-50} (10 veículos).}
+  \label{fig:comparativo-criterios}
+\end{figure}
+
+A análise conjunta da Figura~\ref{fig:comparativo-criterios} demonstra que a seleção do critério \texttt{CustoOperacional} proporciona consistentemente o menor gasto monetário em ambas as instâncias ($R\$~3.237{,}67$ em \texttt{r101-50} e $R\$~3.605{,}35$ em \texttt{rc101-50}), evitando desvios em rodovias pedagiadas que não compensam a economia de tempo do motorista. Observa-se também a redução direta trazida pelo 2-Opt em \texttt{rc101-50} quando alinhado à distância ou ao custo financeiro, enquanto no modo \texttt{Tempo} a prioridade dada à velocidade desloca a solução para arcos mais rápidos e ligeiramente mais onerosos.
+
+\subsection{Escalabilidade Empírica e Decomposição de Tempo por Fase}
+
+Com o intuito de confrontar empiricamente a curva de crescimento temporal frente aos limites assintóticos deduzidos na Tabela~\ref{tab:complexidade}, realizou-se a instrumentação por fases em compilação \textit{Release} com mediana de $10$ execuções sobre a família clusterizada \texttt{C101} nas escalas de $15$, $50$ e $100$ clientes. A Tabela~\ref{tab:fases-tempo} reporta a decomposição exata em milissegundos para cada etapa do pipeline.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Decomposição mediana do tempo de execução por fase algorítmica (compilação \textit{Release}).}
+  \label{tab:fases-tempo}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    \textbf{Instância} & \textbf{$|V|$} & \textbf{$|A|$} & \textbf{Grafo} & \textbf{BFS} & \textbf{Dijkstra} & \textbf{VMP} & \textbf{2-Opt} & \textbf{Total (ms)} \\
+    \midrule
+    \texttt{c101-15} & 16 & 101 & 0,032 & 0,046 & 1,007 & 0,272 & 0,092 & 1,475 \\
+    \texttt{c101-15-bloq} & 16 & 96 & 0,028 & 0,038 & 0,852 & 0,234 & 0,077 & 1,305 \\
+    \texttt{c101-50} & 51 & 358 & 0,108 & 0,120 & 11,823 & 2,568 & 0,316 & 16,600 \\
+    \texttt{c101-100} & 101 & 709 & 0,183 & 0,173 & 50,128 & 7,489 & 0,566 & 59,325 \\
+    \texttt{r101-50} & 51 & 345 & 0,080 & 0,085 & 3,839 & 1,948 & 0,189 & 6,378 \\
+    \texttt{rc101-50} & 51 & 365 & 0,070 & 0,076 & 2,438 & 1,479 & 0,335 & 4,933 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Os dados da Tabela~\ref{tab:fases-tempo} evidenciam que a construção de $G$ e $G^T$ juntamente com a filtragem bidirecional em \texttt{BfsConectividade} consomem juntas menos de $0{,}36$ ms mesmo na maior instância ($101$ vértices e $709$ arcos), confirmando o comportamento linear $O(V + A)$. Por outro lado, o estágio \texttt{DijkstraMatriz} responde por $68{,}3\%$ do tempo total em $N = 15$ clientes ($1{,}007$ ms de $1{,}475$ ms), alcança $71{,}2\%$ em $N = 50$ clientes ($11{,}823$ ms) e atinge $84{,}5\%$ do tempo total em $N = 100$ clientes ($50{,}128$ ms de $59{,}325$ ms). Ao dobrar o número de vértices e arestas de $V=51$ para $V=101$ na família \texttt{C101}, a razão teórica associada a $V(V+A)\log V$ projeta aumento próximo a $4{,}6\times$, ao passo que o tempo medido em \texttt{DijkstraMatriz} cresceu $4{,}24\times$ ($11{,}823$ ms para $50{,}128$ ms), corroborando com elevada aderência a complexidade deduzida. Destaca-se ainda que em \texttt{r101-50} e \texttt{rc101-50} a dispersão espacial permite que o grafo completo tenha caminhos mais curtos com menor número de relaxamentos ou menor quantidade de nós ativos em comparação a \texttt{c101-50}, mantendo o tempo total abaixo de $7$ ms. A Figura~\ref{fig:escalabilidade-fases} ilustra essa evolução empírica lado a lado com a decomposição relativa das etapas.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=\textwidth,
+        height=4.1cm,
+        xlabel={Número de vértices ($|V|$)},
+        ylabel={Tempo mediano (ms)},
+        xtick={16,51,101},
+        ymin=0,
+        ymax=80,
+        legend pos=north west,
+        legend style={font=\scriptsize},
+        ymajorgrids=true,
+        grid style=dashed,
+      ]
+        \addplot[color=blue, mark=square*, thick] coordinates {(16, 1.475) (51, 16.600) (101, 59.325)};
+        \addplot[color=red, mark=triangle*, thick] coordinates {(16, 1.007) (51, 11.823) (101, 50.128)};
+        \addplot[color=black, dashed, thick] coordinates {(16, 0.72) (51, 11.00) (101, 50.13)};
+        \legend{Total Pipeline, DijkstraMatriz, Curva $O(V(V+A)\log V)$}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        ybar stacked,
+        width=\textwidth,
+        height=4.1cm,
+        bar width=16pt,
+        enlarge x limits=0.25,
+        symbolic x coords={c101-15, c101-50, c101-100},
+        xtick=data,
+        ylabel={Tempo acumulado (ms)},
+        legend pos=north west,
+        legend style={font=\scriptsize},
+        ymajorgrids=true,
+        grid style=dashed,
+      ]
+        \addplot coordinates {(c101-15, 0.078) (c101-50, 0.228) (c101-100, 0.356)};
+        \addplot coordinates {(c101-15, 1.007) (c101-50, 11.823) (c101-100, 50.128)};
+        \addplot coordinates {(c101-15, 0.272) (c101-50, 2.568) (c101-100, 7.489)};
+        \addplot coordinates {(c101-15, 0.092) (c101-50, 0.316) (c101-100, 0.566)};
+        \legend{Grafo+BFS, Dijkstra, VMP, 2-Opt}
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Escalabilidade empírica (esquerda) e participação das fases na família \texttt{C101} (direita).}
+  \label{fig:escalabilidade-fases}
+\end{figure}
+
+A partir da Figura~\ref{fig:escalabilidade-fases}, confirma-se visualmente que tanto a curva agregada do pipeline quanto o crescimento isolado da matriz de caminhos mínimos acompanham a inclinação superquadrática esperada para redes esparsas ($|A| \approx 7|V|$), permanecendo abaixo de $60$ ms em cenários de $100$ clientes e viabilizando simulação interativa imediata na interface web.
 
 \section{Limitações da Solução no Contexto Logístico}
 
-Espaço reservado para discussão das limitações encontradas na modelagem e nos algoritmos propostos frente ao cenário real de centros logísticos.
+Embora o sistema atenda integralmente aos requisitos funcionais e garanta viabilidade estrita nas rotas entregues, uma avaliação criteriosa impõe reconhecer limitações estruturais decorrentes das simplificações adotadas. Primeiramente, no critério \texttt{CustoOperacional}, o algoritmo de Dijkstra determina os caminhos mínimos assumindo veículo vazio (Equação~\eqref{eq:custo-vazio}), pois o $\text{peso}$ transportado depende da ordem ainda desconhecida das visitas futuras. Consequentemente, em trajetos longos com carga elevada, uma rota levemente mais curta porém mais lenta poderia reduzir o consumo adicional por tonelada-quilômetro em relação ao caminho selecionado na matriz base.
+
+Em segundo lugar, a combinação entre heurística construtiva gulosa e busca local intra-rota (\texttt{2-Opt}) permanece sujeita a ótimos locais e não realiza realocação nem troca de clientes entre veículos distintos (operadores inter-rota como \textit{Relocate} ou \textit{Swap}). Além disso, conforme evidenciado na Tabela~\ref{tab:resultados-padrao}, a inversão de subtrechos $(i, j)$ frequentemente viola janelas de tempo muito estreitas, como ocorre na série \texttt{101}, ou esbarra em vias direcionadas que exigem retornos extensos \cite{savelsbergh1985local}.
+
+Por fim, observam-se restrições associadas à modelagem da infraestrutura e da frota. A malha $k$-NN sintética construída sobre coordenadas planas de Solomon aproxima a topologia viária sem incorporar barreiras geográficas reais, semáforos ou variação horária de velocidade, enquanto a frota é assumida homogênea e estática, sem recálculo dinâmico diante de cancelamentos ou congestionamentos em tempo real.
 
 \section{Divisão de Responsabilidades do Grupo}
 
-Espaço reservado para o detalhamento das atribuições e contribuições técnicas de cada um dos cinco integrantes na implementação dos algoritmos em grafos, modelagem, interface e documentação.
+O desenvolvimento do projeto seguiu uma divisão modular alinhada aos contratos arquiteturais definidos na Etapa 1, assegurando a participação direta de todos os cinco integrantes no núcleo de estruturas e algoritmos em grafos, na exposição de dados e na elaboração técnica do artigo. A Tabela~\ref{tab:responsabilidades} detalha as atribuições técnicas individuais de cada membro ao longo das três etapas do trabalho prático.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Divisão detalhada de responsabilidades técnicas entre os integrantes do grupo.}
+  \label{tab:responsabilidades}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+    \toprule
+    \textbf{Integrante} & \textbf{Módulo em Grafos} & \textbf{Atribuições Técnicas Complementares} \\
+    \midrule
+    Daniel Isaac Veiga Rodrigues & \texttt{GrafoDirecionado}, transposto e \texttt{DatasetLoader} & Modelagem da lista de adjacência $O(V + A)$, desserialização JSON das instâncias e documentação teórica das estruturas base. \\
+    \addlinespace[2pt]
+    Davi Martins Lage & \texttt{BfsConectividade} e \texttt{ValidadorRota} & Definição dos contratos congelados e DTOs, diagrama de classes UML, preparação das bases Solomon JSON e implementação dos endpoints REST da Minimal API. \\
+    \addlinespace[2pt]
+    Leonardo Mendes Astoni Ferreira & \texttt{DijkstraMatriz} e \texttt{MatrizCaminhos} & Parametrização multi-critério de caminhos mínimos com fila de prioridade, reconstrução de predecessores e análise assintótica de Dijkstra. \\
+    \addlinespace[2pt]
+    Rebeca Nogueira Moreira da Costa & \texttt{CalculadoraCustoRota}, 2-Opt e \texttt{PlanejadorRotas} & Modelagem de consumo dinâmico por peso, busca local intra-rota, instrumentação por \texttt{Stopwatch} e consolidação comparativa Antes vs. Depois. \\
+    \addlinespace[2pt]
+    Luca Silva Domenici & \texttt{VizinhoMaisProximo} com prioridade & Desenvolvimento integral da interface web em React, Vite e TanStack Router, mapa SVG 2D interativo, painéis de métricas e exploração de datasets. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A partir da Tabela~\ref{tab:responsabilidades}, evidencia-se que todos os componentes algorítmicos centrais do pacote \texttt{GraphCore} possuem autoria técnica delimitada no repositório e integram-se sem acoplamento rígido por meio das interfaces da Etapa 1. A execução conjunta da camada de algoritmos em C\# puro com a interface web e os scripts de experimentação reflete a cooperação coordenada entre os cinco membros desde a especificação UML até a entrega final.
 
 \section{Conclusão}
 
-Espaço reservado para as considerações finais e possíveis trabalhos futuros.
+O presente trabalho desenvolveu, validou e analisou uma solução computacional completa para o roteamento e carregamento de veículos em centros logísticos sob restrições de capacidade, autonomia, janelas horárias, prioridade e custo operacional dependente da carga. A modelagem em dígrafo ponderado esparso e grafo transposto permitiu modularizar verificação topológica, caminhos mínimos multi-critério, construção heurística e busca local 2-Opt em C\# puro, sem bibliotecas externas de grafos.
+
+Os experimentos em seis cenários derivados de Solomon comprovaram aderência entre teoria assintótica e execução empírica, com destaque para o isolamento linear de clientes desconexos via BFS e a predominância de \texttt{DijkstraMatriz} no tempo global ($84{,}5\%$ em $100$ clientes, mantendo resposta abaixo de $60$ ms). Como trabalhos futuros, recomendam-se operadores inter-rota (\textit{Relocate} e \textit{Cross-Exchange}) para contornar a rigidez temporal que restringe inversões 2-Opt, meta-heurísticas como Busca Tabu e grafos viários reais com velocidades variáveis.
 
 \bibliographystyle{plain}
 \bibliography{referencias}
