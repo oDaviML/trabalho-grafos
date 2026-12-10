@@ -48,7 +48,10 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
     response = await fetch(url, init)
-  } catch {
+  } catch (err: unknown) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw err
+    }
     throw new ApiError(
       'Não foi possível conectar à API em http://localhost:5080. Verifique se o backend está em execução.',
       0,
