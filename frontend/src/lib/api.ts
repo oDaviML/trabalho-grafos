@@ -53,7 +53,7 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
       throw err
     }
     throw new ApiError(
-      'Não foi possível conectar à API em http://localhost:5080. Verifique se o backend está em execução.',
+      'Não foi possível conectar à API. Verifique sua conexão ou se o servidor está em execução.',
       0,
     )
   }

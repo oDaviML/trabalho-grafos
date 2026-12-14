@@ -130,6 +130,7 @@ export function GrafoMapaCanvas({
 
   function handlePointerDown(event: React.PointerEvent<SVGSVGElement>) {
     if (event.button !== 0) return
+    if (event.pointerType === 'touch' && zoom <= 1) return
     setIsPanning(true)
     panOriginRef.current = {
       x: event.clientX,
@@ -221,9 +222,11 @@ export function GrafoMapaCanvas({
             ref={svgRef}
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             className={cn(
-              'block h-[460px] w-full lg:h-[540px]',
+              'block h-[380px] w-full sm:h-[460px] lg:h-[540px]',
+              zoom > 1 ? 'touch-none' : 'touch-pan-y',
               isPanning ? 'cursor-grabbing' : 'cursor-grab',
             )}
+            onClick={() => setHoveredNode(null)}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}

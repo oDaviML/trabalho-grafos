@@ -266,6 +266,7 @@ export function MapaCamadasSvg({
               onMouseLeave={onNodeLeave}
               onClick={(e) => {
                 e.stopPropagation()
+                onNodeHover('customer', customer.id, e)
                 if (assigned && onSelectVeiculo) {
                   onSelectVeiculo(
                     selectedVeiculoId === assigned.veiculoId
@@ -337,6 +338,10 @@ export function MapaCamadasSvg({
           className="cursor-pointer"
           onMouseEnter={(e) => onNodeHover('depot', depot.id, e)}
           onMouseLeave={onNodeLeave}
+          onClick={(e) => {
+            e.stopPropagation()
+            onNodeHover('depot', depot.id, e)
+          }}
         >
           <circle r={depotSize * 0.95} fill="#0f172a" fillOpacity={0.12} />
           <rect

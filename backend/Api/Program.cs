@@ -20,9 +20,13 @@ builder.Services.AddScoped<IRotasService, RotasService>();
 var app = builder.Build();
 
 app.UseCors("FrontendPolicy");
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapHealthEndpoints();
 app.MapDatasetEndpoints();
 app.MapRotasEndpoints();
+
+app.MapFallbackToFile("index.html");
 
 app.Run();
