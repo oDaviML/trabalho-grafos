@@ -31,13 +31,13 @@ function RootLayout() {
   return (
     <div className="min-h-screen bg-muted/20 text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
             <Link
               to="/"
-              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight sm:text-base"
+              className="flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight sm:text-base"
             >
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
                 <MapPin className="size-4" />
               </span>
               <span className="flex flex-col leading-tight">
@@ -52,14 +52,14 @@ function RootLayout() {
               <Link
                 to="/"
                 activeOptions={{ exact: true }}
-                className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground [&.active]:bg-secondary [&.active]:text-foreground"
+                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-3 [&.active]:bg-secondary [&.active]:text-foreground"
               >
                 <MapPin className="size-4" />
                 Planejamento
               </Link>
               <Link
                 to="/datasets"
-                className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground [&.active]:bg-secondary [&.active]:text-foreground"
+                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-3 [&.active]:bg-secondary [&.active]:text-foreground"
               >
                 <Database className="size-4" />
                 Datasets
